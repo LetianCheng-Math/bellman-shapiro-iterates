@@ -1,0 +1,1282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,mathpazo}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153654}
+\definecolor{teal}{HTML}{05676A}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Letian Cheng},pdftitle={Exceptional intervals in the Bellman-Shapiro conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Letian Cheng}
+\fancyhead[R]{\small\itshape\color{ink}Exceptional intervals in the Bellman--Shapiro conjecture}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheoremstyle{navy}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{navy}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sqf}{\mathcal S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\LL}{\mathcal L}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Exceptional intervals in the\\[4pt] Bellman--Shapiro conjecture\par}
+\vspace{9pt}
+{\large Letian Cheng\par}
+\vspace{3pt}
+{\small\color{teal}Research draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+For the mean of the $k$-fold iterate of the divisor function, the first
+unknown pointwise limit occurs at $k=5$. On the scale $u=\log\log x$
+we show that every fixed positive deviation from the predicted limit
+is confined, in $[T,2T]$, to $O_\eps(T^{53/260+\eps})$ intervals of
+length $\sqrt T$. The same holds for $k=6$. For all fixed $k\ge5$ on the corresponding iterated
+logarithmic scale the mean absolute error tends to zero on every
+interval of length at least $T^{7/12+\eps}$ in $[T,2T]$.
+The signed mean requires only $T^{19/35+\eps}$. The main input is a local limit theorem
+for the number of distinct prime factors outside a common exceptional
+set. We obtain it by adapting the method of Gafni and Tao to complex
+powers of the zeta function. For shorter averaging ranges we combine
+local mean squares of Dirichlet polynomials with global large-value
+estimates.
+\end{abstract}
+
+\sect{The two scales of averaging}
+
+Let $d(n)$ count the positive divisors of $n$, let $d_0(n)=n$, and set
+$d_{k+1}(n)=d(d_k(n))$. Write $\log_j$ and $\exp_j$ for the $j$-fold
+iterates of the natural logarithm and exponential, starting with the
+identity at $j=0$. The conjecture of Bellman and Shapiro, in the form
+recorded by K\'atai \cite[(1.3)]{K}, asks whether
+\[
+ R_k(x)=\frac{1}{x\log_k x}\sum_{n\le x}d_k(n)
+ \longrightarrow c_k>0
+\]
+for each fixed $k\ge1$. The limits through $k=4$ are known. The companion
+paper \cite{C} proves two-sided order bounds for all $k$ and identifies
+the constants in an averaged limit. We use those constants throughout,
+recalling their definition in Section~\ref{sec:transfer}.
+
+For $k\ge5$ set $r=\lfloor(k-3)/2\rfloor$, $m=2r$, and write
+\[
+ D_k(u)=R_k(\exp_m u)-c_k,\qquad
+ \kappa=\frac{183}{260},\qquad \lambda=\kappa-\frac12=\frac{53}{260}.
+\]
+Thus $m=2$ at $k=5,6$, and $m=4$ at $k=7,8$.
+
+\begin{thm}\label{thm:main}
+There is a measurable set $E\subset[1,\infty)$ with the following
+properties. For every $\eps>0$, the set $E\cap[T,2T]$ can be covered
+by $O_\eps(T^{\lambda+\eps})$ intervals of length $\sqrt T$.
+For each fixed $k\ge5$ we have
+\begin{equation}\label{eq:outside}
+ R_k(x)\longrightarrow c_k
+ \quad\text{as } x\longrightarrow\infty
+ \quad\text{with } \log_{2i}x\notin E\quad(1\le i\le r).
+\end{equation}
+In particular, for every fixed $\delta>0$,
+\begin{equation}\label{eq:measure}
+ \meas\{u\in[T,2T]:|D_k(u)|>\delta\}
+ \ll_{k,\delta,\eps} T^{\kappa+\eps}.
+\end{equation}
+\end{thm}
+
+\noindent
+For $k=5,6$ the single condition $u\notin E$ suffices. For larger
+$k$, the earlier scales produce extra exceptional sets of very small
+measure. We make no claim that these additional sets admit the same
+cover by short intervals in $u$.
+
+\begin{thm}\label{thm:windows}
+Fix $k\ge5$ and $\eps>0$. The following limits hold uniformly in the
+indicated ranges as $T\to\infty$.
+\begin{align}
+ \frac1H\int_T^{T+H}|D_k(u)|\dd u &\longrightarrow0
+    &&(T^{7/12+\eps}\le H\le T),\label{eq:abs}\\
+ \frac1H\int_T^{T+H}D_k(u)\dd u &\longrightarrow0
+    &&(T^{19/35+\eps}\le H\le T).\label{eq:signed}
+\end{align}
+\end{thm}
+
+The bound \eqref{eq:measure} alone gives \eqref{eq:abs} only for
+$H\ge T^{\kappa+\eps}$. To treat shorter ranges we split the
+frequency axis into intervals of length $T/H$. In \eqref{eq:signed}
+we can average before taking absolute values. This allows
+us to use the comparison of short and long sums in
+\cite[\S\S7,9]{MP}. Neither estimate excludes an isolated deviation
+over a distance comparable to $\sqrt T$.
+
+\sect{A local limit outside a sparse set}\label{sec:local}
+
+Let $\omega(n)$ count the distinct prime factors, let $\mu$ be the
+M\"obius function, and put
+\[
+ \rho_a=\zeta(2)^{-1}\prod_{p\mid a}\frac{p}{p+1},\qquad
+ \phi(v)=\frac{e^{-v^2/2}}{\sqrt{2\pi}},\qquad y=\log_2 x .
+\]
+For an interval $I$ of real length $|I|$ put
+\[
+ P_I(j;a)=\frac1{|I|}\sum_{\substack{n\in I,\ (n,a)=1\\
+                            \omega(n)=j}}\mu^2(n),\qquad
+ \Delta_a(I,x)=\sup_{j\in\mathbb Z}
+   \left|\sqrt y\,P_I(j;a)-\rho_a\phi\left(\frac{j-y}{\sqrt y}\right)\right|.
+\]
+Write $I_x(\alpha,\beta)=(x+\alpha\sqrt x,x+\beta\sqrt x]$.
+The long-interval estimate $\Delta_a((0,x],x)=o(1)$ is
+\cite[Lemma~7, (17)]{C}.
+
+\begin{thm}\label{thm:local}
+There is a set $E$ with the covering bound of Theorem~\ref{thm:main}
+such that for every fixed pair of positive integers $a,c$ and all fixed
+real $\alpha<\beta$,
+\begin{equation}\label{eq:llt}
+ \Delta_a(I_{X/c}(\alpha,\beta),X/c)\longrightarrow0
+       \qquad (X\to\infty,\ X\notin E).
+\end{equation}
+\end{thm}
+
+The proof uses the distribution of zeros of $\zeta$ twice. Zeros far
+to the right are sparse enough to handle by absolute values. Elsewhere
+we use the fourth moment, following Gafni and Tao \cite{GT}. For our
+Dirichlet series the singularities need not be poles. We therefore
+attach a contour segment to each unit interval of heights, keeping
+track of the nearby zeros without crossing any of them.
+
+\subsection*{The zero estimates}
+
+Let $N(\sigma,U)$ count the nontrivial zeros $\rho=\beta+i\gamma$
+of $\zeta$ with $\beta\ge\sigma$ and $|\gamma|\le U$.
+Let $N^*(\sigma,U)$ count ordered quadruples of these zeros satisfying
+$|\gamma_1+\gamma_2-\gamma_3-\gamma_4|\le1$.
+We use the bounds in \cite[Tables~1 and 2]{GT}. For fixed $\sigma$
+in the indicated ranges they imply
+\begin{align}
+ N(\sigma,U)&\ll U^{(39/20)(1-\sigma)+o(1)}
+       &&(79/100\le\sigma<1),\label{eq:dens}\\
+ N^*(\sigma,U)&\ll U^{B(\sigma)+o(1)},\qquad
+ 4\sigma-3+\tfrac12 B(\sigma)\le\kappa
+       &&(1/2\le\sigma\le79/100).\label{eq:energy}
+\end{align}
+All uses away from $1$ involve only finitely many fixed values of
+$\sigma$. Near $1$ we need the uniform estimates
+\begin{equation}\label{eq:near}
+ N(1-d,U)\ll U^{C d^{3/2}}(\log U)^C,\qquad
+ N(1-d,U)=0\quad\text{if } d<\frac{c}{(\log U)^{2/3}(\log\log U)^{1/3}}
+\end{equation}
+for $U$ large and $0<d<d_*$ with absolute constants. See the proof
+of \cite[Lemma~2.1]{GT}, in particular (2.6) and the bound following it.
+
+For clarity, here is the arithmetic behind \eqref{eq:energy}.
+Take $B(\sigma)$ to be the maximum of the entries in the middle column
+whose ranges contain $\sigma$. Some ranges in \cite[Table~2]{GT}
+have been enlarged to avoid irrational endpoints. Set
+\[
+ a_0=165/226,\quad b_0=42/55,\quad c_0=79/103,\quad d_0=84/109 .
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\hline
+Range & $(p+q\sigma)/(r+s\sigma)$ & Minimum of $Q$ \\
+\hline
+$[1/2,2/3]$       & $(10-11\sigma)/(2-\sigma)$       & $58/585$\\
+$[2/3,7/10]$      & $(18-19\sigma)/(4-2\sigma)$     & $0$\\
+$[7/10,b_0]$      & $(90-95\sigma)/(6+10\sigma)$    & $0$\\
+$[7/10,a_0]$      & $(90-88\sigma)/(15+2\sigma)$    & $6744/165997$\\
+$[a_0,37/50]$     & $(457-546\sigma)/(122-116\sigma)$ & $76432/829985$\\
+$[b_0,c_0]$       & $(18-19\sigma)/(90\sigma-66)$   & $399/7865$\\
+$[b_0,c_0]$       & $(54-57\sigma)/(16\sigma-4)$    & $7842/39325$\\
+$[c_0,d_0]$       & $(18-19\sigma)/(74\sigma-54)$   & $54783/689585$\\
+$[c_0,d_0]$       & $(90-95\sigma)/(26\sigma-6)$    & $410147/689585$\\
+$[d_0,79/100]$    & $(18-19\sigma)/(27\sigma-18)$   & $100761/772265$\\
+$[d_0,79/100]$    & $(40-36\sigma)/(20\sigma-5)$    & $304/1625$\\
+\hline
+\end{tabular}
+\end{center}
+The denominators are positive. For each row, evaluate
+$Q(w)=2(\kappa+3-4w)(r+sw)-p-qw$ at the endpoints and at its
+vertex if that is an interior minimum. The last column proves the
+desired inequality. Equality occurs at $\sigma=7/10$, where
+$B(\sigma)=47/26$. The calculation is reproduced in
+\texttt{check\_exponents.py}.
+
+\subsection*{The smooth comparison}
+
+Fix $a\in\N$, $W\in C_c^\infty(\R)$, $|z|=1$, and put
+\[
+ f_z(n)=\mu^2(n)\one_{(n,a)=1}z^{\omega(n)},\qquad
+ S_{h,z}(x)=h\sum_{n\ge1}\frac{f_z(n)}n W\left(h\log\frac nx\right)
+ \quad(h\ge1).
+\]
+In the rest of this section $\tau=\sqrt T$.
+\begin{lem}\label{lem:smooth}
+Outside $O_{a,W,\eps}(T^{\lambda+\eps})$ intervals of length $\sqrt T$
+in $[T,2T]$, one has
+\[
+ \int_{-\pi}^\pi |S_{\tau,e^{i\theta}}(x)-S_{1,e^{i\theta}}(x)|
+               \frac{d\theta}{2\pi}\ll_{a,W,\eps}\frac1{\log T}.
+\]
+\end{lem}
+
+\begin{proof}
+For $\Re s>1$ we have
+\[
+ F_z(s)=\sum_{n\ge1}\frac{f_z(n)}{n^s}
+       =\zeta(s)^z
+       \prod_{p\nmid a}(1+zp^{-s})(1-p^{-s})^z
+       \prod_{p\mid a}(1-p^{-s})^z .
+\]
+The product after $\zeta(s)^z$ is bounded uniformly for
+$\Re s\ge1/2+\delta$ with fixed $\delta>0$, since the linear terms
+cancel for $p\nmid a$. Start with the Euler product logarithm.
+For $b=1+1/\log T$ Mellin inversion gives
+\begin{equation}\label{eq:mellin}
+ S_{\tau,z}(x)-S_{1,z}(x)
+ =\frac1{2\pi i}\int_{(b)} F_z(s)x^{s-1}K(s)\,ds,\qquad
+ K(s)=\int_\R W(w)\big(e^{(s-1)w/\tau}-e^{(s-1)w}\big)\dd w .
+\end{equation}
+Here $K(1)=0$ and $K(s)\ll_{W,N}(1+|\Im s|/\tau)^{-N}$ on
+$1/2\le\Re s\le2$ for every fixed $N$. In particular the same rapid
+decay holds after multiplying by $(s-1)/\tau$.
+
+\paragraph{Contour.}
+Fix small $\eta,\nu>0$ and truncate at heights $\pm U$, where
+$U=\lceil T^{1/2+\nu}\rceil$. The discarded integrals are $O(T^{-10})$
+by $|F_z(b+it)|\le\zeta(b)$ and a sufficiently large $N$.
+For each unit block $J_n=[n,n+1]$ in $4\le|t|\le U$ define
+\[
+ \beta_n=\max\big(\{1/2\}\cup
+    \{\Re\rho:\operatorname{dist}(\Im\rho,J_n)\le3\}\big),\qquad
+ d_n=1-\beta_n,\qquad \sigma_n=1-(1-\eta)d_n .
+\]
+Use the vertical segment $\sigma_n+iJ_n$, joining adjacent segments
+by horizontals at their common height. Charge each join to the block
+with the larger $\beta_n$. This gives each block a path of bounded
+length with real part at most $\sigma_n$ and imaginary part in $J_n$.
+The right of the path up to $b$ contains no zeros. At a join, both
+blocks see all zeros within vertical distance three of the join.
+
+On $|t|\le4$ use a fixed vertical line $\Re s=1-\xi$ with $\xi>0$
+small enough that the rectangle to its right is zero-free.
+Connect at $\pm4$ and slit the rectangle along $[1-\xi,1]$.
+All logarithms are continued from the right. The low part away from
+the pole, including its two connectors, costs $O(T^{-c_1})$ for
+some fixed $c_1>0$. On the two banks near the pole we have
+$|\zeta(s)^z|\ll|s-1|^{-1}$, since the argument of $s-1$ stays
+bounded and $(s-1)\zeta(s)$ has a bounded logarithm there.
+The zero of $K$ cancels this bound. A small circle contributes
+nothing in the limit, and the banks cost
+$O(\int_0^\xi T^{-w}\,dw)=O(1/\log T)$.
+
+\paragraph{Uniform bounds for the chosen branch.}
+At any height in a block, let $0<d\le d_n$ and
+$\sigma\ge1-(1-\eta)d$. Assume also that
+$d\gg(\log U)^{-2/3}(\log\log U)^{-1/3}$. For fixed small $d_1>0$,
+\begin{equation}\label{eq:branch}
+ |\log\zeta(\sigma+it)|\le
+ \begin{cases}
+ o(\log T), & d\ge d_1,\\
+ C_\eta(\log\log T+d^{3/2}\log T), & 0<d<d_1.
+ \end{cases}
+\end{equation}
+Here $d_1$ may be taken arbitrarily small. For the first line take the
+disk about $2+it$ of radius $1+d-\eta d/4$. It is free of zeros and
+poles. The real part of the logarithm is $O(\log U)$ from above by
+polynomial growth. Borel--Carath\'eodory bounds its modulus by
+$O_{\eta,d_1}(\log U)$ on the disk of radius $1+d-\eta d/2$. On
+radius $1/2$ the Euler product gives $O(1)$. Hadamard's three-circles
+theorem at radius $1+d-\eta d$ gives the first line, with an exponent
+of $\log U$ uniformly less than one.
+
+For the second line use the disk about $1+d+it$ of radius
+$(2-\eta/2)d$. The Vinogradov--Korobov growth estimate
+\cite{F} bounds $\log|\zeta|$ there from above by
+$O(\log\log T+d^{3/2}\log T)$, also using the elementary logarithmic
+bound to the right of $1$. At the centre,
+$|\log\zeta|\le\log\zeta(1+d)\ll\log(2/d)$.
+Borel--Carath\'eodory at radius $(2-\eta)d$ gives the result.
+Points further right than the centre are covered directly by the
+Euler product. The logarithm on every disk agrees with the branch
+from $\Re s>1$.
+
+On a vertical segment use $d=d_n$. On a join charged to $n$, take
+$d=(1-\sigma)/(1-\eta)$ at each point. This lies \emph{between}
+the two adjacent values of $d_n$, so the disk argument applies using
+the block with the smaller $\beta$. For the factor $x^{\sigma-1}$
+one may still use the weaker decay given by the charged block.
+The lower cutoff on $d$ in \eqref{eq:branch} follows from
+\eqref{eq:near}. At $\pm U$ we use \eqref{eq:branch} with the last
+block's $d_n$ all the way to $b$. The rapid decay of $K$ then gives
+$O(T^{-10})$ for these two end segments.
+
+\paragraph{Blocks to the right.}
+Write $x=Te^v$, with $-1\le v\le2$. Choose $d_1$ so small that
+$C_\eta\sqrt{d_1}<\eta/2$. The term $C_\eta\log\log T$ in
+\eqref{eq:branch} is $o(d\log T)$ by \eqref{eq:near}.
+Hence a block with $d_n<d_1$, including its joins, contributes
+$O(T^{-(1-2\eta)d_n})$. Indeed the portions with $d\ge d_1$
+are bounded by $T^{-(1-\eta)d_1+o(1)}$.
+There are $O(N(1-2D,2U))$ blocks with $D\le d_n<2D$ for small $D$,
+since a given zero is seen by only a bounded number of blocks.
+By \eqref{eq:near}, decreasing $d_1$ if necessary, their total is
+$\ll T^{-D/2}(\log T)^C$. Summing dyadically gives
+$O_A((\log T)^{-A})$ for every $A$.
+
+For $79/100\le\beta_n\le1-d_1$ use \eqref{eq:dens}. On a fixed
+mesh interval $[\sigma,\sigma+\ell]$ in this range the total is at most
+\[
+ T^{(1/2+\nu)(39/20)(1-\sigma)
+        -(1-\eta)(1-\sigma-\ell)+o(1)} .
+\]
+Choose $\eta,\nu$ small enough that $(1/2+\nu)39/20<1-\eta$ and
+then take the mesh width sufficiently small compared with $d_1$.
+This gives a fixed power saving. These bounds are uniform in $z$.
+
+\paragraph{Fourth moments on the remaining blocks.}
+Divide $[1/2,79/100]$ into finitely many intervals of length at most
+$\ell$, assigning each remaining block to just one interval.
+For a group with left endpoint $\sigma$ write its integral as
+$L_z(v)=\sum_n e^{inv}a_{n,z}(v)$. Removing $e^{inv}$ leaves
+$e^{(s-1-in)v}$ in the integrand. All fixed derivatives of $a_{n,z}$
+on $[-1,2]$ are therefore bounded by
+\[
+ M=T^{\sigma+\ell+\eta-1+o(1)}
+\]
+by the first line of \eqref{eq:branch}. The same representation
+and bounds hold for $\tau^{-1}L_z'(v)$ because the extra factor
+$(s-1)/\tau$ is absorbed by the decay of $K$.
+
+Insert a nonnegative smooth majorant of $[-1/2,3/2]$ supported in
+$[-1,2]$ and expand the fourth power. Integration by parts twice
+bounds the term with indices $n_1,\ldots,n_4$ by
+\[
+ \ll M^4(1+|n_1+n_2-n_3-n_4|)^{-2}.
+\]
+For any fixed integer difference, the number of quadruples is
+$O(U^3)$ when $\sigma=1/2$, in agreement with $B(1/2)=3$.
+For $\sigma>1/2$, choose for each occupied block a zero counted by
+$N(\sigma,2U)$ within distance four of its index. This association
+has bounded multiplicity. Bin ordered pairs of ordinates by the
+integer part of their sum, with counts $b_j$. For a given difference
+the number of quadruples is at most a constant times
+$\max_h\sum_j b_j b_{j+h}$, since there are only a bounded number of
+possible shifts. Cauchy--Schwarz gives
+$\sum_j b_j b_{j+h}\le\sum_j b_j^2\le N^*(\sigma,2U)$.
+Thus for either $L_z$ or $\tau^{-1}L_z'$ the fourth moment is
+$\ll M^4 U^{B(\sigma)+o(1)}$.
+
+Let $L_z^{\rm tot}$ denote the sum over these groups. For any fixed
+$\gamma>0$, take $\eta,\nu,\ell$ small enough, in that order with
+$d_1$ fixed before $\ell$. By \eqref{eq:energy} we obtain
+\begin{equation}\label{eq:L4}
+ \int_{-1/2}^{3/2}
+ \big(|L_z^{\rm tot}(v)|^4+\tau^{-4}|(L_z^{\rm tot})'(v)|^4\big)\dd v
+ \ll_{a,W,\gamma} T^{\kappa-1+\gamma}.
+\end{equation}
+Indeed the exponent for one group is at most
+$4\sigma-4+B(\sigma)/2+4(\ell+\eta)+\nu B(\sigma)+o(1)$.
+
+\paragraph{Covering all centres.}
+Partition the $v$-axis into cells $J$ of length $1/\tau$ and use
+those meeting $[0,\log 2]$. On each such cell,
+\[
+ \sup_J|g|^4\ll\tau\int_J\big(|g|^4+\tau^{-4}|g'|^4\big)\dd v ,
+\]
+by scaling the fundamental theorem of calculus and H\"older's
+inequality. Apply this to $L_z^{\rm tot}$, integrate in $z$ with
+normalized angular measure, and sum over the cells. By
+\eqref{eq:L4} and Jensen's inequality, at most
+$O(\tau T^{\kappa-1+\gamma}(\log T)^4)$ cells can have
+\[
+ \sup_{v\in J}\int_{-\pi}^{\pi}|L_{e^{i\theta}}^{\rm tot}(v)|
+                              \frac{d\theta}{2\pi}>\frac1{\log T}.
+\]
+Each cell has image of length $O(\sqrt T)$ in $x$. Take
+$\gamma<\eps$ and add the uniform bounds for the rest of the contour.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For each fixed test $a,W$, Fourier inversion on the unit circle
+in Lemma~\ref{lem:smooth} controls the differences of all coefficients
+of $z^j$ at once, with error $O(1/\log T)$. For $S_{1,z}(x)$,
+partial summation using \cite[(17)]{C} gives, uniformly in $j$,
+\[
+ [z^j]S_{1,z}(x)=
+ \frac{\rho_a}{\sqrt y}\phi\left(\frac{j-y}{\sqrt y}\right)
+              \int_\R W(w)\dd w +o(y^{-1/2}).
+\]
+Indeed $n\asymp_W x$ on the support, so the change in $\log_2 n$
+from $y$ is $o(1)$ and the derivative of $W(\log(t/x))/t$
+is $O_W(x^{-2})$. This proves the same formula for $S_{\tau,z}(x)$
+off the exceptional cells.
+
+Take a countable collection of nonnegative smooth functions that
+bracket indicators of bounded intervals with arbitrarily small
+integral error. For instance, convolve rational intervals with a
+fixed nonnegative smooth unit mass supported in $[-1,1]$, scaled by
+positive rational widths. For fixed $\alpha,\beta$ the endpoints in
+the variable $\tau\log(n/x)$ equal
+$\alpha\sqrt{T/x}+O(T^{-1/2})$ and
+$\beta\sqrt{T/x}+O(T^{-1/2})$. For any fixed tolerance a finite
+collection of brackets suffices by compactness, choosing endpoints
+with strict slack. On these supports $\tau/n=(\tau/x)(1+O(T^{-1/2}))$.
+Thus after division by $|I_x(\alpha,\beta)|$ the main coefficient
+is the required one, with scaled error bounded by a constant times
+the tolerance plus $o(1)$. Let the tolerance tend to zero.
+
+For completeness we specify the exceptional set. Enumerate the
+triples $(a,W,c)$ for this collection and all positive integers $a,c$.
+On $[T,2T]$ with $T$ dyadic apply Lemma~\ref{lem:smooth} at scale
+$T/c$ and dilate the exceptional cells by $c$. For a fixed triple
+this costs $O_{a,W,c,\gamma}(T^{\lambda+\gamma})$ intervals of
+length $\sqrt T$. For the first $N$ triples take $\gamma=1/N$.
+Choose successively increasing dyadic thresholds $T_N\to\infty$
+so that for $T\ge T_N$ their combined cost is at most
+$T^{\lambda+2/N}$ and the comparison error outside is at most
+$(\log T)^{-1/2}$ for each. Use these covers on $T_N\le T<T_{N+1}$
+and take their union over dyadic scales. Every fixed test is eventually
+included. An arbitrary dyadic-length range $[T,2T]$ meets at most
+three of the original ranges, with comparable cell lengths. This
+proves \eqref{eq:llt} with the asserted covering bound.
+\end{proof}
+
+\paragraph{What the Riemann hypothesis would change.}
+If all nontrivial zeros lie on the critical line, every block has
+$\beta_n=1/2$. Then \eqref{eq:L4} holds with $\kappa=1/2$ by the
+trivial $O(U^3)$ count. The same proof gives $O_\eps(T^\eps)$
+exceptional intervals. Even this allows a bad interval at each scale.
+
+\sect{Passage to divisor iterates}\label{sec:transfer}
+
+We recall the parts of \cite{C} needed here. Let $\sqf$ consist of $1$
+and the integers all of whose prime exponents are at least two.
+Write $v=stu$, where $s\in\sqf$ is the product of the full prime
+powers in $v$ of exponent at least two and $t=(v/s,B)$. Then
+$t\mid\rad(B)$, $(s,t)=1$, $u$ is squarefree and $(u,Bst)=1$.
+Write $d(Bst)=2^b w$ with $w$ odd and put $F=d(w)$. We have
+\[
+ d_2(Bv)=F(\omega(u)+b+1),\qquad
+ (\T H)(B)=\sum_{\substack{s\in\sqf,\ t\mid\rad(B)\\(s,t)=1}}
+                    \frac{\rho_{Bst}}{st}H(F).
+\]
+The sum is absolutely convergent for $H(B)=O(B)$ by \cite[(15)]{C}.
+Set $C_0(B)=B$, $C_1(B)=\prod_{p^e\Vert B}(e+1-e/p)$,
+$C_j=\T C_{j-2}$ for $j\ge2$ and $c_j=C_j(1)$.
+For fixed $j\ge1$ put
+\[
+ \G_j(B,X)=\frac1{\sqrt X\log_j X}
+ \sum_{X/2<n\le 3X/2}\phi\left(\frac{n-X}{\sqrt X}\right)d_j(Bn).
+\]
+These functions are $O_j(B)$ uniformly for large $X$.
+The initial and terminal steps of \cite[Proposition~8]{C} give
+\begin{equation}\label{eq:term}
+ R_k(x)=(\T\G_{k-2}(\cdot,\log_2 x))(1)+o(1),\qquad
+ \G_i(B,X)\to C_i(B)\quad(i=1,2)
+\end{equation}
+for fixed $k\ge5$ and $B$.
+
+\begin{lem}\label{lem:transfer}
+For $j\ge3$ and fixed $B$,
+\[
+ \G_j(B,X)=(\T\G_{j-2}(\cdot,\log_2 X))(B)+o(1)
+                   \quad(X\to\infty,\ X\notin E).
+\]
+\end{lem}
+\begin{proof}
+Put $Y=\log_2 X$. In the average of $d_j(Bv)/\log_j X$ over
+$I=I_X(\alpha,\beta)$, the contribution from each $s,t$ equals
+\begin{equation}\label{eq:pair}
+ \frac{1}{st\log_{j-2}Y}
+   \sum_{\ell\ge0}P_{I/(st)}(\ell;Bst)\,
+                     d_{j-2}\big(F(\ell+b+1)\big).
+\end{equation}
+By \cite[Proposition~6 and the paragraph following it]{C} we may
+first discard $s>S$ with limiting cost $O_{B,j,\alpha,\beta}(S^{-1/4})$.
+For each remaining pair discard $|\ell-Y|>A\sqrt Y$ at a limiting
+cost $O_{B,j,s,t,\alpha,\beta}(e^{-cA})$. These estimates also hold
+when $|I|<\sqrt X$ by enlarging $I$ for upper bounds.
+
+For $X\notin E$ apply \eqref{eq:llt} with $c=st$, $a=Bst$ and
+endpoints $\alpha/\sqrt{st},\beta/\sqrt{st}$. Uniformly in $\ell$,
+the probability equals
+\[
+ \frac{\rho_{Bst}}{\sqrt Y}\phi\left(\frac{\ell+b+1-Y}{\sqrt Y}\right)
+ +o(Y^{-1/2}).
+\]
+The fixed shift and the change from $\log_2(X/(st))$ to $Y$ are
+absorbed in the error. By \cite[(12)]{C} the sum of the divisor
+weights on the retained range is $O_{A,F,j}(\sqrt Y\log_{j-2}Y)$.
+Hence the replacement costs $o(1)$ in \eqref{eq:pair}. Restoring
+the Gaussian tails by the same block bound and letting $A,S$ tend
+to infinity gives the desired right side for the interval average.
+Finally approximate $\phi$ on fixed compact sets by step functions.
+The error there is bounded by the uniform approximation error times
+the normalized mass, which is bounded by \cite[(12)]{C}. The tails
+are uniformly small by the same bound on blocks of length $\sqrt X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start at \eqref{eq:term}, apply Lemma~\ref{lem:transfer} successively
+at $X=\log_2 x,\ldots,\log_{2r} x$, and finish with $\G_1$ or $\G_2$.
+Every application is valid under \eqref{eq:outside}. At each step
+the bound $O_j(B)$ allows dominated convergence in the kernel.
+This proves \eqref{eq:outside}.
+
+For $x=\exp_m u$, the excluded sets are $u\in E$ and
+$\exp_l u\in E$ for positive even $l<m$. The first has measure
+$O_\eps(T^{\kappa+\eps})$ in $[T,2T]$. For each other set put
+$V=\exp_l T$. Using $(\log_l v)'\le1/v$ for large $v$ gives
+\begin{equation}\label{eq:earlier}
+ \int_T^{2T}\one_E(\exp_l u)\dd u
+ \le\sum_{i\ge0}\frac{\meas(E\cap[2^iV,2^{i+1}V])}{2^iV}
+ \ll_\gamma V^{\kappa+\gamma-1}=o(1)
+\end{equation}
+for $0<\gamma<1-\kappa$. This proves \eqref{eq:measure}.
+\end{proof}
+
+\sect{A shorter interval for the signed mean}\label{sec:short}
+
+The last Gaussian average can be treated differently when we only
+need its integral. We give the details of the analytic input, since
+the M\"obius estimate alone in \cite[Theorem~1.4]{MP} does not give
+a local limit theorem for $\omega$.
+
+\begin{prop}\label{prop:longer}
+For each fixed $a\in\N$ and $\eps>0$,
+\[
+ \sup_{X^{19/35+\eps}\le H\le X}\Delta_a((X,X+H],X)=o(1).
+\]
+\end{prop}
+\begin{proof}
+Write $L=\log X$, $y=\log L$ and $H_0=X\exp(-3L^{1/3})$.
+First suppose $H_0\le H\le X$. Average the counts in
+$(t,t+\sqrt t]$ over $X\le t\le X+H$, with weight $1/\sqrt t$.
+Each interior integer receives weight $1+O(X^{-1/2})$ by the mean
+value theorem. There are $O(\sqrt X)$ boundary integers with bounded
+weight. The exceptional centres in \eqref{eq:llt} have measure
+$O(X^{4/5})$, which is $o(H/\sqrt y)$, and their normalized counts
+are bounded. Theorem~\ref{thm:local} proves the assertion in this range.
+
+We compare the counts for $X^{19/35+\eps}\le H\le H_0$ with those
+for $H_0$. We may decrease $\eps$ to be less than $1/100$. We use
+the comparison in \cite[Proposition~7.2 and \S9]{MP} with the
+decomposition of \cite[\S5.1]{MT}. We describe the specialization
+to a prescribed value $j$ so that uniformity in $j$ is explicit.
+
+\paragraph{Comparison for products.}
+Choose a small fixed $0<\eta<\min(\eps/2,1/40)$ as in \cite[(7.1)]{MP}.
+Set
+\[
+ P=\exp(L^{2/3+\eta}),\qquad Q=X^{1/y^2}.
+\]
+Consider a product of a distinguished prime $P<p\le Q$ and a bounded
+number of other variables, each on a dyadic interval or a subinterval
+of one. The prime is also restricted to a dyadic interval as in
+\cite[(7.3)]{MP}. The product of the dyadic scale parameters is
+$\asymp X$. Coefficients on the other variables are bounded by fixed
+divisor functions times fixed powers of $L$. Each variable of scale
+greater than $(2X)^{1/20}$ has weight $1$ or $\log n$ on its interval.
+Denote by $S(h)$ the weighted sum for products in $(X,X+h]$. Then
+\begin{equation}\label{eq:compare}
+ S(H)/H-S(H_0)/H_0\ll_A L^{-A}
+\end{equation}
+for any fixed $A$. We use here the extension in \cite[\S9, first
+three paragraphs]{MP}, with the trivial character. To recall why
+it applies, the logarithms to base $X$ of the other scale parameters,
+truncated below at zero, have sum $S=1+O(y^{-2})$. With
+$\tau_0=16/35-\eps/4$, the three cases of \cite[Lemma~7.1]{MP}
+are independent of the fixed number of variables. A factor of exponent
+$>\tau_0$ is summed directly. If the factors split into two groups
+of exponents at least $\tau_0$, the prime polynomial supplies
+arbitrary logarithmic saving and both groups satisfy the required
+mean-square bound. In the remaining case the singled-out factor
+has exponent $>S-2\tau_0>1/20$ and is an interval sum, so that
+\cite[Lemma~4.1]{MP} applies after adjoining $p$ to one other group.
+Logarithmic weights on interval sums are allowed by partial summation.
+All fixed divisor bounds and logarithmic losses are absorbed by taking
+the saving in the comparison sufficiently large.
+
+\paragraph{Separating the prime factors.}
+Put $w=X^{1/y^{3/2}}$, $Z=X^{1/60}$, so $Q<w<Z$ for large $X$.
+For $h=H$ or $H_0$ the fraction of integers missing all primes in
+$(P,Q]$ is $\ll\log P/\log Q=o(y^{-1/2})$ by the upper bound sieve,
+or Shiu's theorem \cite{Sh} applied to the indicator.
+The largest divisor supported on primes $\le w$ exceeds
+$X^\eta$ only on a set of relative size $O_A(L^{-A})$ for every $A$.
+Indeed it would contain a divisor $d$ supported on these primes with
+$X^{\eta/2}<d\le X^\eta$. Counting multiples costs at most
+\[
+ \ll X^\eta/h+
+ e^{-\eta L/(2\log w)}
+ \prod_{p\le w}(1-p^{-1+1/\log w})^{-1}
+ \ll X^\eta/h+\exp(-\eta y^{3/2}/2+O(y)).
+\]
+The last product estimate follows by taking logarithms and using
+$\sum_{p\le w}1/p=\log\log w+O(1)$.
+
+For the squarefree integers left over, distinguish one prime
+$p\in(P,Q]$. Write the remaining small part as $r$, supported on
+primes $\le w$, with $r\le X^\eta$, $\mu^2(r)=1$, $(r,a)=1$.
+Let $k$ count primes in $(w,Z]$ and $l$ those in $(Z,2X]$.
+Use ordered variables and the product
+\[
+ p\,r\,p_1\cdots p_k\,q_1\cdots q_l,\qquad
+ w<p_i\le Z,\quad q_i>Z,\quad \omega(r)=j-1-k-l,
+\]
+with coefficient
+\[
+ \frac1{k!\,l!}\frac{1}{1+\#\{p'\mid r:P<p'\le Q,\ p'\ \text{prime}\}} .
+\]
+Every such squarefree integer receives weight one, by summing over
+the distinguished prime and the orderings. Allowing $r\le X^\eta$
+in place of $pr\le X^\eta$ only adds part of the negligible tail
+just bounded. We may allow repeated primes in this product. The
+total weight per integer remains at most one and the fraction with
+a repeated prime $>P$ is $\ll P^{-1}+\sqrt X/h$. Primes dividing
+the fixed $a$ are all $\le P$ for large $X$.
+
+Here $l\le61$ and $k\le 2y^{3/2}$. Group the ordered $p_i$ by
+ending each group as soon as its product reaches $X^{1/30}$,
+allowing the last group to be smaller. Each product is at most
+$X^{1/20}$ and there are at most 32 groups. For fixed group sizes
+$k_i$, dividing the coefficient of each group by $k_i!$ bounds it
+by one, leaving the scalar $\prod k_i!/k!\le1$. The possible choices
+of $k,l$ and group sizes number $L^{o(1)}$. This is the grouping
+in \cite[(5.2)]{MT}.
+
+\paragraph{Large prime variables.}
+On each dyadic piece $v<q\le2v$ of $(Z,2X]$ replace primality
+by $\Lambda(q)/\log v$, where $\Lambda$ is the von Mangoldt
+function. The relative error on primes is $O(1/L)$ per factor.
+Prime powers of exponent at least two affect only integers divisible
+by some prime power $b^e>Z$ with $e\ge2$. Their fraction is
+\[
+ \ll \sum_{\substack{b^e>Z,\ b^e\le2X\\ b\ge2,\ e\ge2}}
+           (b^{-e}+1/h)
+ \ll L(Z^{-1/2}+\sqrt X/h).
+\]
+For the first term split $b$ at $\sqrt Z$ and sum the geometric
+tails. Fixed divisor and logarithmic weights preserve negligibility
+by Cauchy--Schwarz and Shiu's bound for their squares.
+Apply Heath-Brown's identity with parameter 20 to each $\Lambda$,
+as in \cite[\S5.1]{MT}. In each resulting product the M\"obius
+variables are at most $(2X)^{1/20}$ and the remaining factors have
+weights $1$ or $\log n$.
+
+We spell out how to remove the coupled dyadic restrictions on
+these products. Subdivide the factors arising from the identity into
+intervals of ratio at most $1+L^{-D}$, for a large fixed $D$.
+Retain boxes entirely inside each restriction. A discarded boundary
+box has the corresponding product $q=v'(1+O(L^{-D}))$ at an endpoint
+$v'$. The complementary factor is
+$(X/v')(1+O(L^{-D}))$, since $h\le H_0$. Both scales exceed
+a constant times $\min(P,Z)$, as the complementary factor contains
+$p$. Count the smaller factor first, of scale $M\ll\sqrt X$.
+There are $O(ML^{-D}+1)$ choices, each giving $O(h/M+1)$ integers.
+Thus the fraction is $O(L^{-D})$ at each endpoint. Before subdivision
+the absolute coefficients summed at an integer are bounded by
+$L^C$ times a fixed divisor function, since the number of factors is
+bounded. Cauchy--Schwarz and Shiu's theorem therefore make the
+combined boundary cost $o(y^{-1/2})$ on taking $D$ large enough.
+This estimate is independent of the number of subboxes, as each
+factor tuple belongs to only one of them.
+
+After dyadic splitting of the other variables there are $O(L^{C_D})$
+terms. Each nonempty term satisfies \eqref{eq:compare}, with no
+dependence on $j$ in the coefficient bounds. Taking $A>C_D+2$
+and summing gives
+\[
+ \sup_j |P_{(X,X+H]}(j;a)-P_{(X,X+H_0]}(j;a)|=o(y^{-1/2}).
+\]
+The first paragraph of the proof now gives the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:signed}]
+We first show that for $j=3,4$, fixed $B$, and
+$T^{19/35+\eps}\le H\le T$,
+\begin{equation}\label{eq:interval}
+ \frac1{H\log_j T}\sum_{T<n\le T+H}d_j(Bn)=C_j(B)+o(1).
+\end{equation}
+Use \eqref{eq:pair} with $I=(T,T+H]$. The same tail bounds hold
+by \cite[Proposition~6]{C}. For each fixed $s,t$, the length $H/(st)$
+is at least $(T/(st))^{19/35+\eps/2}$ for large $T$. Apply
+Proposition~\ref{prop:longer} in place of Theorem~\ref{thm:local}.
+The replacement in Lemma~\ref{lem:transfer} therefore gives
+$(\T\G_{j-2}(\cdot,\log_2 T))(B)+o(1)$, which tends to $C_j(B)$
+by \eqref{eq:term}.
+
+We can replace the left side of \eqref{eq:interval} by
+$H^{-1}\int_T^{T+H}\G_j(B,u)\dd u$ at cost $o(1)$.
+To see this, restrict first to $|n-u|\le A\sqrt u$. The normalized
+tails are $O_{j,B}(\sum_{l\ge A-1}e^{-l^2/2})$ by \cite[(12)]{C}.
+For $n$ further than $2A\sqrt T$ from either endpoint and inside
+the interval, substitute $v=(n-u)/\sqrt u$. Then
+$|dv/du|=(1+O_A(T^{-1/2}))/\sqrt u$ and
+$\log_j u\sim\log_j T$ uniformly. Each such term thus picks up
+the factor $(\int_{-A}^A\phi(v)\dd v+o(1))/\log_j T$ before
+division by $H$. The two boundary strips together cost
+$O_{A,j,B}(\sqrt T/H)$ by the same bound. Let $A\to\infty$.
+
+Finally apply Lemma~\ref{lem:transfer} at every intermediate scale
+strictly above $u$. The excluded set has measure $o(1)$ by
+\eqref{eq:earlier}. The remaining expression is
+$(\T^r\G_{k-2r}(\cdot,u))(1)+o(1)$, with $k-2r=3$ or $4$.
+Uniform boundedness by a constant times the multiplier permits
+termwise averaging by truncation. The preceding calculation gives
+$(\T^r C_{k-2r})(1)=c_k$, as required.
+\end{proof}
+
+\sect{Absolute error on shorter averaging intervals}\label{sec:bands}
+
+The global measure bound for the exceptional set cannot
+rule out a cluster of exceptional centres. To treat a shorter range of
+centres we use both global and local counts of large values of
+Dirichlet polynomials.
+
+\begin{thm}\label{thm:bands}
+Fix $a\ge1$, $\alpha<\beta$ and $\eps>0$. Uniformly for
+$X^{7/12+\eps}\le H\le X$,
+\[
+ \frac1H\int_X^{X+H}\Delta_a(I_x(\alpha,\beta),x)\dd x=o(1).
+\]
+\end{thm}
+
+We prove the theorem for $H=X^{7/12+\eps}$ with $\eps$ arbitrarily
+small, say $0<\eps<1/100$. This suffices by covering a longer interval
+with intervals of this order, using nonnegativity and decreasing
+$\eps$ slightly. Write
+\[
+ L=\log X,\quad y=\log L,\quad
+ \theta=5/12-\eps,\quad V=X/H=X^\theta,\quad
+ \sigma_0=5/12-\eps/2 .
+\]
+Partition the frequency axis into intervals $J$ of length $V$.
+We begin with the estimate for three factors that do not give a
+suitable division into two groups.
+
+\begin{lem}\label{lem:three}
+Let $D_i(s)$ be Dirichlet polynomials on dyadic intervals of scales
+$N_i=X^{b_i}$, with $N_1N_2N_3\asymp X$ and
+$b_i\le\sigma_0+o(1)$. Coefficients are bounded by a fixed divisor
+function times a fixed power of $L$. In $D_1$ the coefficient is
+$1$ or $\log n$ restricted to a subinterval. There is a constant
+$\delta>0$ such that, for sufficiently small $\xi>0$ and
+$\mathcal D=\{t:X^{13/100}\le |t|\le X^{1/2+\xi}\}$,
+\begin{equation}\label{eq:three}
+ \sum_J\left(\int_{J\cap\mathcal D}
+      |D_1D_2D_3(1/2+it)|\dd t\right)^2\ll X^{1-\delta}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Dyadically decompose each of the three absolute values. We may discard
+values below $X^{-10}$ by the trivial bounds for the other two.
+There are $O(L^3)$ choices. In one nonempty level set write
+$|D_i|\asymp X^{b_i/2-w_i}$. Let $X^r$ be the number of unit
+intervals of the integer grid hit by this set and $X^u$ the maximum
+such count in any $J$, counting intersections with $J$.
+Then $0\le u\le r$ and the contribution of this set to
+\eqref{eq:three} is at most
+\begin{equation}\label{eq:cost3}
+ \ll X^{1+r+u-2(w_1+w_2+w_3)} .
+\end{equation}
+Indeed the sum of squared counts is bounded by the maximum count
+times their sum. Logs from adding the level sets are harmless.
+
+We show that the extra exponent in \eqref{eq:cost3} is strictly
+negative, uniformly for small $\xi$. It suffices to work with limiting
+parameters along any sequence $X\to\infty$, $\xi\to0$, passing to a
+subsequence on which the bounded parameters converge. Thus
+$b_1+b_2+b_3=1$, $1/6+\eps\le b_i\le\sigma_0$, and $w_i\ge0$.
+The ordinary third derivative estimate for $t\log n$ on a subinterval
+of $(N,2N]$ bounds the unweighted sum by
+$\ll N^{1/2}|t|^{1/6}+N|t|^{-1/6}$.
+Partial summation and the range of $t$ therefore give $w_1>0$
+uniformly. The discrete fourth moment for interval polynomials
+\cite[(2.9)]{MP} gives
+\begin{equation}\label{eq:four}
+ r\le\tfrac12+4w_1-2b_1 .
+\end{equation}
+To check the second term in that estimate, take one point in every
+other occupied unit interval, separate signs, and sum over dyadic
+heights $T$. On each piece the fourth moment is
+$\ll (T+T^{-1}+N_1^2 T^{-3})L^C$. Here $2b_1-39/100<1/2$,
+so the total is at most $X^{1/2+o(1)}$ along the sequence.
+
+For $i=2,3$ the ordinary discrete mean-square estimate on a single
+interval of length $V$ gives
+\begin{equation}\label{eq:localcount}
+ u\le \sigma_0+2w_i-b_i,
+\end{equation}
+since $\max(\theta,b_i)\le\sigma_0$. Translation of the interval
+only twists the coefficients by unimodular factors. For the global
+count, \cite[Definition~2.2 and Lemma~2.3(i)]{MP} gives the following
+alternative. Either $r\le2w_i$, or both
+\begin{align}
+ r&\le\tfrac12+6w_i-2b_i,\label{eq:hux}\\
+ r&\le\max\big(\tfrac12+4w_i-\tfrac85 b_i,\
+                      \tfrac14+4w_i-b_i\big)\label{eq:cgl}
+\end{align}
+hold. We use the large-value estimate on a height interval of
+length $X^{1/2+\xi}$, translating and splitting by sign if necessary.
+The $o(1)$ in the exponent disappears in the limit.
+
+Here is the calculation combining the local and global counts.
+Set $E_i=4b_i-8w_i+r+2u$ for $i=2,3$. When $r>2w_i$,
+\eqref{eq:localcount} and \eqref{eq:cgl} give
+\[
+ E_i\le2\sigma_0+
+       \max\big(\tfrac12+\tfrac25 b_i,\tfrac14+b_i\big)<\tfrac32,
+\]
+because $b_i\le\sigma_0<5/12$. By \eqref{eq:hux} we also have
+$E_i\le1/2+2\sigma_0+2w_i<1/2+2\sigma_0+r$.
+When $r\le2w_i$, the inequality $u\le r$ gives
+$E_i\le4\sigma_0-r$. Thus if exactly one index satisfies $r>2w_i$,
+we have $E_2+E_3\le1/2+6\sigma_0<3$. The sum is also strictly
+less than $3$ if both indices satisfy it. In either case
+\eqref{eq:four} and $b_1+b_2+b_3=1$ give
+$2(w_1+w_2+w_3)>r+u$. If neither index does, then
+$w_2+w_3\ge r$ and $w_1>0$, giving the same conclusion.
+This excludes a limiting sequence with nonnegative extra exponent,
+which proves \eqref{eq:three}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bands}]
+For a fixed smooth compactly supported $W$ put
+\[
+ U=\sqrt X,\quad U_0=X^{7/25},\qquad
+ M_j(x,D)=D\sum_{\substack{(n,a)=1\\\omega(n)=j}}
+        \frac{\mu^2(n)}{n} W\left(D\log\frac nx\right).
+\]
+We prove
+\begin{equation}\label{eq:avgsmooth}
+ \frac1H\int_X^{X+H}\sup_j |M_j(x,U)-M_j(x,U_0)|\dd x
+                    =o(y^{-1/2}).
+\end{equation}
+The support for $U_0$ has length $O(X^{18/25})$. The local limit
+on that scale follows from Proposition~\ref{prop:longer} by step
+approximation, since the endpoints are comparable to $X$ and every
+fixed step of positive width has length $\asymp X^{18/25}$.
+The approximation error is bounded by the uniform error times
+$O(y^{-1/2})$ using the same proposition on the entire support.
+Together with \eqref{eq:avgsmooth}, bracketing indicators as in
+Theorem~\ref{thm:local} then gives Theorem~\ref{thm:bands}.
+
+\paragraph{Reduction to products.}
+Use the decomposition of Proposition~\ref{prop:longer} with
+$\eta<\eps/100$, $w=X^{1/y^{5/4}}$ and $P,Q$ as there. Additionally
+require a prime factor in $(Q^3,w]$. The omitted fraction is
+$O(\log(Q^3)/\log w)=O(y^{-3/4})$ by the same sieve.
+This requirement is imposed on the variable $r$, so its dyadic
+scale is at least $Q^3/2$. The smooth-part tail still saves every
+power of $L$ since $L/\log w=y^{5/4}$, and $k\le2y^{5/4}$
+suffices in the grouping.
+
+All discarded terms in that decomposition remain negligible in
+\eqref{eq:avgsmooth}. Indeed for $D=U,U_0$ and any nonnegative
+majorant $e(n)$, the average of the corresponding absolute error
+is at most
+\[
+ \ll_W\frac1{H+X/D}\sum_{|n-X|\le C_W(H+X/D)} e(n).
+\]
+This follows since a given $n$ occurs for a set of $x$ of length
+$O_W(\min(H,X/D))$. Both support lengths are at least $X^{7/12}$
+and at most $O_W(X^{18/25})$. The estimates for missing primes,
+large smooth parts, repetitions, prime powers, and boundary boxes
+apply on these enlarged intervals. Their majorants are independent
+of $j$, by dropping the condition on $\omega(r)$. In the main terms
+we can sum logarithmic savings over all $O(L)$ admissible $j$.
+
+It suffices, therefore, to prove \eqref{eq:avgsmooth} with an
+$O_A(L^{-A})$ bound for one product, with no supremum, for
+arbitrarily large fixed $A$. Write its Dirichlet polynomial as
+$F(s)=\mathcal P(s)\prod_i F_i(s)$ with distinguished dyadic prime
+factor $\mathcal P$ of scale $P_1$ in $[P,Q]$. Denote the other
+scales by $N_i$, including the scale of $r$. We only need products
+with $P_1\prod N_i\asymp X$.
+
+\paragraph{Choice of groups.}
+Use \cite[Lemma~7.1]{MP} on
+$\max(0,\log N_i/\log X)$, of sum $S=1-o(1)$, with parameter
+$\sigma_0$. If the variables admit a partition into groups with
+both exponents at least $\sigma_0$, take that partition.
+Otherwise an exponent greater than $\sigma_0$ must exceed
+$S-\sigma_0$. The corresponding variable has weight $1$ or
+$\log n$ on an interval. In the remaining case the lemma gives
+three groups of exponents at most $\sigma_0$, of which one is a
+single variable of exponent $>S-2\sigma_0>1/20$. Adjoin
+$\mathcal P$ to a different group. Splitting the products into
+a bounded number of dyadic pieces, the three polynomials satisfy
+Lemma~\ref{lem:three}.
+
+In the single long variable case we can compare the two kernels
+directly. Write the product as $mn$, with $n$ that variable of
+scale $N$ and $m$ of scale $M\asymp X/N\ll X^{\sigma_0+o(1)}$,
+$M\gg P$. Replacing the inner sum over $n$ by its integral costs
+$O_W(D L/X)$ per $m$ before its coefficient, by total variation.
+After summing this saves a power of $X$. Unless $x/m$ lies within
+relative distance $O_W(1/U_0)$ of an endpoint of the interval for
+$n$, the two integrals are both zero or both equal
+\[
+ m^{-1}(\log(x/m))^b\int W+O_W(1/(mU_0)),\quad b=0\ \text{or }1.
+\]
+The exceptional $m$ number $O_W(1+M/U_0)$ and cost
+$\ll_W L^{C}M^{1/100}(M^{-1}+U_0^{-1})$ by the divisor bound.
+This suffices.
+
+\paragraph{A local mean square in the centre.}
+For the other cases the difference is given by \eqref{eq:mellin}
+on the line $s=1/2+it$, with $F$ in place of $F_z$ and the two
+kernel scales $U,U_0$. Call the new kernel $K_0(t)$. We have
+\[
+ |K_0(t)|\ll_{W,N}\min\big((1+|t|)/U_0,\ (1+|t|/U)^{-N}\big).
+\]
+The contribution from $|t|\le X^{13/100}$ is
+$O_W(L^C X^{26/100}/U_0)$ by the trivial bound for $F$.
+For any remaining frequency range $\mathcal I$, the mean square
+of the integral over $X\le x\le X+H$ is bounded by
+\begin{equation}\label{eq:bins}
+ \ll \frac1X\sum_J\left(\int_{J\cap\mathcal I}
+              |F(1/2+it)K_0(t)|\dd t\right)^2 .
+\end{equation}
+Indeed, set $v=\log(x/X)$, insert a smooth majorant of
+$[0,1/V]$ of the form $\psi(Vv)$ and expand the square.
+The normalized Fourier kernel is $O((1+|t-t'|/V)^{-2})$.
+Summing over pairs of intervals $J$ using Cauchy--Schwarz gives
+\eqref{eq:bins}.
+
+For three groups use \eqref{eq:three} up to $X^{1/2+\xi}$.
+Above this height the trivial bound for $F$ and rapid decay with
+$N$ large in terms of $\xi$ suffice. This gives a power saving.
+
+\paragraph{Two groups near the square root.}
+Keep the distinguished prime separate. We can arrange the two
+groups with scales $M,N$ so that
+\[
+ M\gg V,\qquad N\gg\sqrt X,\qquad P_1MN\asymp X.
+\]
+Indeed both start at scales $\gg X^{\sigma_0}$. If both are below
+$\sqrt X$, move the factor $r$ from its group to the other one.
+Each group was then $\gg\sqrt X/P_1$, and the transferred scale
+is between $Q^3/2$ and $X^\eta$. The enlarged group exceeds
+$\sqrt X$ and the diminished group remains $\gg V$.
+Write the resulting polynomials as $A(s),B(s)$ in order of scales
+$M,N$. For $X^{13/100}\le|t|\le X$ we have
+\[
+ |\mathcal P(1/2+it)|\ll_D\sqrt{P_1}\,L^{-D}
+\]
+for any fixed $D$, by partial summation and the prime polynomial estimate in the proof of
+\cite[Lemma~4.3]{MT} as used in \cite[(7.11)]{MP}. The lower
+cutoff $P=\exp(L^{2/3+\eta})$ allows the whole indicated range.
+
+On a dyadic height interval $|t|\asymp Z$ in this range, apply
+Cauchy--Schwarz inside each $J$ in \eqref{eq:bins}. Use the
+mean-value theorem on $A$ separately in each $J$, giving
+$\int_J|A|^2\ll (V+M)L^C$, and on $B$ over the whole height
+interval, giving $\ll (Z+N)L^C$. The resulting bound is
+\[
+ \ll \frac{P_1}{X}L^{C-2D}(V+M)(Z+N)(1+Z/U)^{-4}
+ \ll L^{C-2D}(1+Z/U)^{-3}.
+\]
+Sum the square roots over dyadic pieces and use rapid decay for
+$|t|>X$. Taking $D$ sufficiently large proves \eqref{eq:avgsmooth}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:abs}]
+As in the proof of \eqref{eq:signed}, all scales above $u$ contribute
+$o(1)$ in mean absolute error by \eqref{eq:earlier}. For the last
+scale repeat the proof of Lemma~\ref{lem:transfer} for $j=3,4$,
+averaging the absolute error on $[T,T+H]$. For fixed $s,t$ the
+local error in \eqref{eq:pair} is bounded, after the two truncations,
+by a constant times the corresponding $\Delta_{Bst}$ at $u/(st)$
+plus $o(1)$. The new averaging length $H/(st)$ is at least
+$(T/(st))^{7/12+\eps/2}$ for large $T$. Theorem~\ref{thm:bands}
+makes this term $o(1)$ in mean. The tails, step approximation and
+summation in $\T$ are uniform as before. This proves \eqref{eq:abs}.
+\end{proof}
+
+\sect{Exact tests at the square-root scale}\label{sec:criterion}
+
+It is useful to separate the distribution law \eqref{eq:llt} from
+what the conjecture actually asks for. The following criterion tests a
+single sequence at each $k$. Define nonnegative weights $\pi_B$ by
+$(\T H)(1)=\sum_B\pi_B H(B)$, so $\sum_B\pi_B B<\infty$, and put
+\[
+ a_j(n)=\sum_{B\ge1}\pi_B d_j(Bn).
+\]
+For every $j\ge1$ the series converges since $d_j(Bn)\le Bn$.
+
+\begin{thm}\label{thm:two}
+For fixed $k\ge5$ put $j=k-2$. The pointwise conjecture
+$R_k(x)\to c_k$ is equivalent to both limits below.
+\begin{equation}\label{eq:two}
+ \frac1{h\sqrt X\log_j X}\sum_{X<n\le X+h\sqrt X}a_j(n)
+      \longrightarrow c_k\qquad(h=1,\sqrt2).
+\end{equation}
+When these hold, every fixed $h>0$ works.
+\end{thm}
+
+\begin{proof}
+Consider the positive measures
+\[
+ \nu_X=\frac1{\sqrt X\log_j X}
+         \sum_{X/2<n\le3X/2}a_j(n)\,\delta_{(n-X)/\sqrt X}.
+\]
+Every unit interval has bounded mass uniformly for large $X$, by
+\cite[(12)]{C} and $\sum_B\pi_B B<\infty$. Hence every sequence
+$X\to\infty$ has a subsequence converging vaguely to a positive
+measure $\nu$ with uniformly bounded mass on unit intervals.
+The bound also gives uniform control of Gaussian tails.
+
+By \eqref{eq:term} the conjecture says precisely that
+$\int\phi\,d\nu_X\to c_k$. Apply it also at $X+t\sqrt X$ for
+each fixed real $t$. The ratio of the square roots and the ratio of
+the normalizing logarithms tend to one. On compact intervals the
+new test converges uniformly to $\phi(v-t)$, and the omitted tails
+are uniformly small. Thus $\int\phi(v-t)\,d\nu(v)=c_k$ for every
+$t$. The finite measure $\phi(v)\,d\nu(v)$ has bilateral Laplace
+transform $c_k e^{t^2/2}$. Uniqueness of the moment generating
+function gives $d\nu(v)=c_k\,dv$.
+All bounded intervals are continuity sets for this limit, so
+\eqref{eq:two} holds for all fixed $h$.
+
+Conversely, suppose \eqref{eq:two} holds. For $h=1,\sqrt2$ apply
+it at $X+t\sqrt X$. At every $t$ for which $t,t+h$ are not atoms
+of $\nu$, vague convergence gives $\nu((t,t+h])=c_k h$.
+The excluded $t$ form a countable set. Right continuity extends
+the identity to every $t$. By adding adjacent intervals and taking
+differences, the same identity holds for every positive length in
+$\mathbb Z+\sqrt2\,\mathbb Z$. This subgroup is dense, so monotonicity
+gives it for all lengths. Every limit is again $c_k\,dv$. Gaussian
+tail control now gives $\int\phi\,d\nu_X\to c_k$.
+\end{proof}
+
+\subsection*{Separating the successive scales}
+
+A Fourier cutoff isolates a smaller set of tests for the full limit. In
+particular, a pointwise limit cannot come from the cancellation of
+persistent errors at different iterated logarithms.
+
+Fix $k\ge5$ and put $j_i=k-2i$ for $1\le i\le r+1$. Write
+\[
+ a_{k,i}(n)=\big(\T^i[B\mapsto d_{j_i}(Bn)]\big)(1),\qquad
+ \nu_{i,X}=\frac1{\sqrt X\log_{j_i}X}
+     \sum_{X/2<n\le3X/2}a_{k,i}(n)\,\delta_{(n-X)/\sqrt X}.
+\]
+In particular $\nu_{1,X}$ is the measure used above. Let $\chi$ be
+a real even smooth function equal to one on $[-1,1]$ and zero outside
+$[-2,2]$. For $0<\eps<1/100$ set $D=X^{3/70+\eps}$ and define
+\begin{equation}\label{eq:band}
+ B_i(X)=\frac1{2\pi}\int_{|\xi|\le\log X}
+       (1-\chi(D\xi))e^{-\xi^2/2}
+       \left(\int_\R e^{i\xi v}\,d\nu_{i,X}(v)\right)\dd\xi .
+\end{equation}
+
+\begin{thm}\label{thm:band}
+For any one such $\eps$ and $\chi$, the pointwise limit
+$R_k(x)\to c_k$ holds if and only if $B_i(X)\to0$ for every
+$1\le i\le r$. The angular frequencies in the integer variable $n$
+in these tests are confined to
+\[
+ X^{-19/35-\eps}\le|\xi|/\sqrt X\le X^{-1/2}\log X.
+\]
+\end{thm}
+
+\begin{proof}
+Put $F_i(X)=\int\phi\,d\nu_{i,X}$. The first and last identities
+in \eqref{eq:term} give $R_k(x)=F_1(\log_2 x)+o(1)$ and
+$F_{r+1}(X)\to c_k$. We claim the pointwise relation
+\begin{equation}\label{eq:split}
+ F_i(X)=F_{i+1}(\log_2 X)+B_i(X)+o(1),\qquad 1\le i\le r .
+\end{equation}
+The unit-interval masses of every $\nu_{i,X}$ are bounded, by
+\cite[(12)]{C} and the finite first moment of the iterated kernel.
+Extending \eqref{eq:band} to all $\xi$ therefore costs
+$O_k(\sqrt X\int_{\log X}^\infty e^{-t^2/2}\dd t)=o(1)$.
+By Fourier inversion the omitted low-frequency term is
+\[
+ \int D^{-1} W_D(v/D)\,d\nu_{i,X}(v),\qquad
+ W_D(t)=\frac1{2\pi}\int_\R
+       \chi(z)e^{-z^2/(2D^2)}e^{izt}\dd z .
+\]
+Here $\int W_D=1$, and $W_D$ converges in the Schwartz space to
+the inverse transform of $\chi$ by differentiation and integration
+by parts. We can consequently use fixed step approximations on
+compact intervals and bound the tails by the unit-interval estimate.
+
+For any fixed step $(a,b]$ the corresponding range of integers is
+$(X+aH,X+bH]$ with $H=\sqrt X D=X^{19/35+\eps}$. Its normalized
+mean is $F_{i+1}(\log_2 X)+o(1)$. Indeed the computation in
+\eqref{eq:interval} before taking the terminal limit works for
+every $j_i\ge3$. Apply Proposition~\ref{prop:longer} with
+$\eps/2$ after each fixed dilation, keep the Gaussian mean on the
+right, and sum with the weights of $\T^i$. Shifting the starting
+point by $O(H)$ changes $\log_2 X$ by $o(1)$ in the local density.
+This evaluates the low-frequency term and proves \eqref{eq:split}.
+
+If all tests vanish in the limit, iteration of \eqref{eq:split}
+suffices. Conversely, suppose $F_i(X)\to c_k$. The measure argument
+of Theorem~\ref{thm:two} applies without change to $\nu_{i,X}$.
+In particular the normalized mean over each $(t,t+\sqrt t]$ tends
+to $c_k$. Partition $(X,X+H]$ into successive intervals of this
+form and a final remainder of length $O(\sqrt X)$. The latter costs
+$O(\sqrt X/H)$ by the unit-interval bound, and $\log_{j_i}t$
+is uniformly asymptotic to $\log_{j_i}X$. The mean over $(X,X+H]$
+therefore tends to $c_k$. By the preceding step calculation,
+$F_{i+1}(\log_2 X)\to c_k$, hence $F_{i+1}(Y)\to c_k$ as $Y\to\infty$.
+Relation \eqref{eq:split} forces $B_i(X)\to0$. Starting with
+$F_1$ proves necessity at all the scales.
+\end{proof}
+
+\subsection*{The sixth iterate and residue classes}
+
+For $k=5$ the weight remaining in \eqref{eq:pair} is $d(Fm)$,
+where $m=\ell+b+1$. The hyperbola reduction in \cite[(31)]{C}
+uses divisibility conditions with growing moduli. At $k=6$ fixed
+moduli suffice.
+
+\begin{prop}\label{prop:six}
+Suppose that for every fixed $a,q\ge1$, residue $v\bmod q$ and
+fixed real $\alpha<\beta$,
+\begin{equation}\label{eq:fixed}
+ \sum_{\ell\equiv v\bmod q}P_{I_X(\alpha,\beta)}(\ell;a)
+       \longrightarrow \rho_a/q .
+\end{equation}
+Then $R_6(x)\to c_6$.
+\end{prop}
+
+\begin{proof}
+We give the approximation that permits fixed moduli. Fix $F\in\N$.
+For an integer $M\ge2$ larger than all prime factors of $F$, let
+$s_M(n)$ be the product of $p^{\nu_p(n)}$ for $p\le M$ with
+$\nu_p(n)\ge2$. If $s_M(n)>M$ set $U_M(n)=0$. Otherwise set
+\[
+ t_M=(n/s_M(n),F),\qquad
+ U_M(n)=d\big(\operatorname{odd}(d(Fs_M(n)t_M))\big),
+ \qquad \operatorname{odd}(b)=b/2^{\nu_2(b)} .
+\]
+This function is periodic, since exponents at the primes $p\le M$
+can be capped at $1+\lfloor\log M/\log p\rfloor$.
+Also $\|U_M\|_\infty\ll_F M^{1/12}$ by the elementary divisor bound.
+
+For intervals $J$ of length $\sqrt Y$ in $[Y/3,3Y]$ we claim
+\begin{equation}\label{eq:periodic}
+ \limsup_{Y\to\infty}\ \sup_J
+ \frac1{\sqrt Y}\sum_{n\in J}
+  \left|\frac{d_2(Fn)}{\log_2 Y}-U_M(n)\right|\ll_F M^{-1/4}.
+\end{equation}
+Write $n=stu$ relative to $F$ as in Section~\ref{sec:transfer}.
+On $s\le M$ one has $s_M(n)=s$, $t_M=t$, and
+$d_2(Fn)=U_M(n)(\omega(u)+b+1)$ for fixed $b$ within each pair.
+For each of the finitely many pairs, $\omega(u)/\log_2 Y\to1$
+in probability on the squarefree coprime part of $J/(st)$ by
+the elementary short-interval moment argument of \cite[(18)]{C}.
+This argument is uniform for centres comparable to $Y$ and lengths
+comparable to $\sqrt Y$. The normalized second moments of $d_2(Fn)$
+are bounded by \cite[(12), $q=2$]{C}. Hence the contribution on
+$s\le M$ tends to zero by Cauchy--Schwarz.
+
+On $s>M$ the contribution from the first term in \eqref{eq:periodic}
+is $O_F(M^{-1/4})$ in the limit by \cite[Proposition~6]{C}.
+Here some $l>M^{1/3}$ satisfies $l^2\mid n$. For $l\le Y^{1/3}$
+count multiples to get $O(\sqrt Y M^{-1/3}+Y^{1/3})$ integers.
+For larger $l$ write $n=l^2v$, with $v\le3Y^{1/3}$. Each $v$
+gives $O(1)$ choices of $l$ since $J$ has length $\sqrt Y$.
+Thus the bound for $\|U_M\|_\infty$ controls the other term by
+$O_F(M^{-1/4})$ in the limit. This proves \eqref{eq:periodic}.
+Writing $\overline U_M$ for the period mean, it follows that
+$\overline U_M=C_2(F)+O_F(M^{-1/4})$, since the mean of
+$d_2(Fn)/\log_2 Y$ on $(Y,Y+\sqrt Y]$ tends to $C_2(F)$
+by the terminal interval calculation in \cite[Proposition~8]{C}.
+
+Now take $j=4$ in \eqref{eq:pair} and fix $B,s,t$. On blocks of
+length $\sqrt Y$ around $Y=\log_2 X$, the distribution of
+$m=\ell+b+1$ is bounded by $O(1/\sqrt Y)$ times an exponential
+in the negative block distance from the centre, by \cite[(11)]{C}.
+The part outside $[Y/2,3Y/2]$ is negligible for fixed $M$ by the
+same estimate and the divisor bound. Thus \eqref{eq:periodic}
+permits replacing $d_2(Fm)/\log_2 Y$ by $U_M(m)$ with limiting
+error $O_{B,s,t,\alpha,\beta}(M^{-1/4})$. For fixed $M$,
+\eqref{eq:fixed} evaluates the resulting sum in \eqref{eq:pair}
+as $\rho_{Bst}\overline U_M/(st)+o(1)$. Send $M$ to infinity,
+sum by truncation and approximate the Gaussian as in
+Lemma~\ref{lem:transfer}. This gives $\G_4(B,X)\to C_4(B)$
+for every fixed $B$, so \eqref{eq:term} proves the assertion.
+\end{proof}
+
+\paragraph{The remaining obstruction.}
+Subtracting the two residue classes in \eqref{eq:fixed} with
+$a=1$, $q=2$, $\alpha=0$ and $\beta=1$ would give
+$\sum_{X<n\le X+\sqrt X}\mu(n)=o(\sqrt X)$. The estimate in \cite[Theorem~1.4]{MP}
+reaches lengths $X^{19/35+\eps}$. Theorem~\ref{thm:two}
+allows cancellation among the different terms of the kernel and
+does not impose separate estimates for these residue classes.
+The two limits in \eqref{eq:two} and the frequency tests in
+\eqref{eq:band} remain open.
+
+\begin{thebibliography}{10}\small
+\bibitem{C}
+L.~Cheng,
+\href{https://github.com/LetianCheng-Math/bellman-shapiro-iterates/blob/f8ab7a54f5178f76ffa12a70dbbe398bb356c78a/bellman-shapiro.pdf}{The order of magnitude in the Bellman--Shapiro conjecture},
+research draft, 2026.
+
+\bibitem{F}
+K.~Ford,
+\href{https://www.ford126.web.illinois.edu/wwwpapers/zetabd.pdf}{Vinogradov's integral and bounds for the Riemann zeta function},
+\emph{Proc. London Math. Soc.} (3) \textbf{85} (2002), 565--633.
+
+\bibitem{GT}
+A.~Gafni and T.~Tao,
+\href{https://arxiv.org/abs/2505.24017}{On the number of exceptional intervals to the prime number theorem in short intervals},
+arXiv:2505.24017.
+
+\bibitem{K}
+I.~K\'atai,
+\href{https://publi.math.unideb.hu/paper/3100/download/10_5486_PMD_1969_16_1-4_02.pdf}{On the iteration of the divisor-function},
+\emph{Publ. Math. Debrecen} \textbf{16} (1969), 3--15.
+
+\bibitem{MP}
+K.~Matom\"aki, M.~Pandey, J.~Pliego, J.~Ter\"av\"ainen and M.~Wang,
+\href{https://arxiv.org/abs/2610.09567}{Higher order uniformity of the primes and cancellation of the M\"obius function in shorter intervals},
+arXiv:2610.09567.
+
+\bibitem{MT}
+K.~Matom\"aki and J.~Ter\"av\"ainen,
+\href{https://arxiv.org/abs/1911.09076}{On the M\"obius function in all short intervals},
+\emph{J. Eur. Math. Soc.} \textbf{25} (2023), 1207--1225.
+
+\bibitem{Sh}
+P.~Shiu,
+\href{https://doi.org/10.1515/crll.1980.313.161}{A Brun--Titchmarsh theorem for multiplicative functions},
+\emph{J. Reine Angew. Math.} \textbf{313} (1980), 161--170.
+\end{thebibliography}
+\end{document}

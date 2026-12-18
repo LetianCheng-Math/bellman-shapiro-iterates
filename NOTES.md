@@ -20,6 +20,17 @@
 
 The Python program uses no downloaded data. It compares direct divisor counts with the two-step identity on 196,608 pairs, checks 155,200 choices of the multiplier and shift, and verifies the squarefull enumeration against direct factorization through 50,000. Its calculation of the constants uses all 21,044 squarefull integers through 100,000,000. The bound on the omitted mass follows from (20) being a probability transition. The additional bound for the logarithmic tail is proved after (29).
 
+## Companion paper
+
+The [second draft](exceptional-intervals.pdf) uses the first draft at [commit f8ab7a5](https://github.com/LetianCheng-Math/bellman-shapiro-iterates/tree/f8ab7a54f5178f76ffa12a70dbbe398bb356c78a). The equation and proposition numbers in reference [1] refer to that version.
+
+1. **Sections 2 and 3.** The exceptional-set argument uses [Gafni and Tao, Tables 1 and 2](https://arxiv.org/pdf/2505.24017#page=8). It applies the zero estimates to the Dirichlet series for the squarefree counts. At a horizontal join the zero-free disk is justified by the block with the smaller rightmost real part. Decay in the centre variable is charged to the other block. The common exceptional set is obtained by diagonalizing over countably many smooth tests and positive integer dilations.
+2. **Section 4.** The comparison of prescribed counts uses the product decomposition from [Matomäki and Teräväinen, Section 5.1](https://arxiv.org/pdf/1911.09076#page=13) and the estimates in [Matomäki, Pandey, Pliego, Teräväinen and Wang, Sections 7 and 9](https://arxiv.org/pdf/2610.09567#page=31). Their Möbius theorem by itself does not imply a local limit law for the number of distinct prime factors.
+3. **Section 5.** Lemma 8 uses the large-value bounds in [Section 2 of the latter paper](https://arxiv.org/pdf/2610.09567#page=6). A global fourth moment controls the singled-out interval polynomial. The other two factors use a global count and a count in a frequency interval of length $X/H$. The distinction between these counts is needed for the exponent $7/12$.
+4. **Section 6.** The two-length test and the frequency test are equivalences. Equidistribution modulo each fixed integer is a sufficient condition for the sixth iterate. Its parity case alone would give cancellation of the Möbius function on every square-root interval. No such cancellation is assumed in the unconditional results.
+
+The exact rational checks in `check_exponents.py` cover all eleven ranges of the energy bound and the arithmetic of the frequency estimates. They do not verify the analytic estimates, the external inputs or the limiting arguments.
+
 ## Literature search
 
 The December 2026 search covered the cited papers, OpenAlex titles and citation records, arXiv, HAL, and public GitHub code, repositories, issues and commit descriptions. Queries included Bellman, Shapiro, Kátai, the iterated divisor function, iterated logarithms, reciprocal means, and both Campbell identifiers. The search also checked the file lists of [MathNotSlop](https://github.com/alexlegeartis/MathNotSlop/tree/e2bbe437d3b7b46fea997ce0022f329753b8a96d), [solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/efb850ac97d80e895b3fca0b049ac4c741463e55) and [kiwi-math-slopdrop](https://github.com/aadrianvv/kiwi-math-slopdrop/tree/571eec0e8145a80d891a1ed5501ad810d8a87c27).
