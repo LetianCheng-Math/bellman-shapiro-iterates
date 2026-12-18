@@ -1,0 +1,965 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,mathpazo}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153654}
+\definecolor{teal}{HTML}{05676A}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Letian Cheng},pdftitle={The order of magnitude in the Bellman-Shapiro conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Letian Cheng}
+\fancyhead[R]{\small\itshape\color{ink}Mean values of the iterated divisor function}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheoremstyle{navy}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{navy}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sqf}{\mathcal S}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}The order of magnitude in the\\[4pt] Bellman--Shapiro conjecture\par}
+\vspace{9pt}
+{\large Letian Cheng\par}
+\vspace{3pt}
+{\small\color{teal}Research draft \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+Let $d_k$ denote the $k$-fold iterate of the number-of-divisors function.
+For every fixed $k\ge1$ we prove that the mean of $d_k(n)$ over $n\le x$
+has order $\log_k x$, the $k$-fold iterated logarithm. We also determine the
+order of every fixed real moment. The reciprocal mean has order
+$1/\sqrt{\log_k x}$ for odd $k$, disproving Campbell's proposed
+asymptotic for every odd $k\ge3$. We prove his formula for $k=4$.
+The lower bound uses finitely many
+multipliers to correct the unknown number of large prime factors left by a
+sieve. For the first moment we obtain a limiting constant in mean on an
+iterated logarithmic scale. Pointwise convergence of the normalized mean
+for $k\ge5$ remains unresolved.
+\end{abstract}
+
+\sect{The question}
+
+Let $d(n)=\sum_{a\mid n}1$, $d_0(n)=n$ and $d_{k+1}(n)=d(d_k(n))$.
+Write $\log_0 x=x$ and $\log_{j+1}x=\log(\log_j x)$, using natural
+logarithms throughout. The conjecture attributed to Bellman and Shapiro
+\cite{BS} by K\'atai \cite[(1.3)]{K} and Erd\H{o}s and K\'atai
+\cite[p.~313]{EK} asks whether, for each fixed $k\ge1$, there is a
+constant $c_k>0$ such that
+\begin{equation}\label{eq:bs}
+ R_k(x):=\frac{1}{x\log_k x}\sum_{n\le x} d_k(n)
+ \longrightarrow c_k .
+\end{equation}
+Dirichlet's formula settles $k=1$. The results through $k=4$ are reviewed
+by Ivi\'c \cite[(2.6)]{I}. Campbell \cite[(49)]{Ca26} records the
+remaining cases as open. The first new difficulty occurs at $k=5$.
+It concerns the number of distinct prime factors of an integer in an
+interval whose length is comparable to the square root of its location.
+
+\begin{thm}\label{thm:main}
+For every fixed $k\ge1$ and every fixed real $q$,
+\begin{equation}\label{eq:main}
+ \frac1x\sum_{n\le x}d_k(n)^q \asymp_{k,q}
+ L_{k,q}(x):=
+ \begin{cases}
+   (\log_k x)^{2^q-1} & k\ \text{odd},\\
+   (\log_k x)^q       & k\ \text{even}.
+ \end{cases}
+\end{equation}
+In particular, $0<\liminf R_k(x)\le\limsup R_k(x)<\infty$.
+\end{thm}
+
+The notation $f\asymp g$ means that $f/g$ lies between two positive
+constants for all sufficiently large arguments. We set $L_{0,q}(x)=x^q$.
+The recursion $L_{k,q}(X)=L_{k-2,q}(\log_2 X)$ explains the two cases
+in \eqref{eq:main}.
+
+\begin{thm}\label{thm:mean}
+Let $k\ge5$, let $m=2\lfloor(k-3)/2\rfloor$, and let $\exp_m$ be the
+inverse of $\log_m$. There is a positive constant $c_k$, given by
+\eqref{eq:constants}, such that
+\begin{equation}\label{eq:density}
+ \lim_{T\to\infty}\frac1T\int_T^{2T}
+     \big| R_k(\exp_m u)-c_k\big|\,du=0 .
+\end{equation}
+Consequently, if \eqref{eq:bs} holds, its constant must equal $c_k$.
+\end{thm}
+
+For $k=5,6$ the averaging variable is $u=\log\log x$.
+For $k=7,8$ it is $u=\log_4 x$. The distinction matters.
+An exceptional set of small relative measure in $u$ can contain long
+intervals in $x$. Section~\ref{sec:gap} states exactly which uniform
+estimate would suffice to remove the average.
+
+\paragraph{The two-step identity.}
+Write $\omega(v)$ for the number of distinct prime divisors of $v$,
+and $\Omega(v)$ for their number counted with multiplicity.
+Let $\sqf$ be the squarefull numbers, including $1$.
+For $B,v\in\N$, write $s$ for the product of the exact prime powers
+$p^a\Vert v$ with $a\ge2$. Set
+\[
+ t=(v/s,B),\qquad u=v/(st),\qquad
+ d(Bst)=2^b w,\quad w\ \text{odd},\qquad F=d(w).
+\]
+The possible pairs are $s\in\sqf$, $t\mid\rad(B)$, $(s,t)=1$.
+For each such pair the remaining variable $u$ runs over the squarefree
+integers coprime to $Bst$. This parametrization is unique. In particular
+\begin{equation}\label{eq:identity}
+ d(Bv)=2^{b+\omega(u)}w,\qquad d_2(Bv)=F\big(\omega(u)+b+1\big).
+\end{equation}
+The factor $t$ accounts for the primes shared by $B$ and the squarefree
+part of $v$. We use this identity in both directions. For upper bounds
+we sum over $s,t$. For lower bounds we choose $B$ to prescribe both $F$
+and $b$.
+
+\sect{A lower bound with finitely many multipliers}\label{sec:lower}
+
+In this section $J_X=(X,X+\sqrt X]$ and $Y=\log_2 X$.
+A sieve can prescribe the number of small prime factors of $v\in J_X$.
+It leaves an unknown bounded number of large prime factors. The next
+two lemmas show why this uncertainty costs only a constant factor.
+
+\begin{lem}\label{lem:coarse}
+There is a fixed positive integer $D$ such that, uniformly for integers
+$|j-Y|\le 2\sqrt Y$, we have
+\begin{equation}\label{eq:coarse}
+ \#\{v\in J_X:v\ \text{odd and squarefree},\
+                 j\le\omega(v)\le j+D\}\gg \sqrt X/\sqrt Y .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Fix a sufficiently large integer $D$ and set $z=X^{1/D}$.
+For any $a\le X^{1/8}$ the interval $J_X/a$ has length
+$H=\sqrt X/a\ge X^{3/8}$. The fundamental lemma of the one-dimensional
+sieve gives
+\begin{equation}\label{eq:rough}
+ \#\{r\in J_X/a:p\mid r\Rightarrow p>z\}\gg H/\log X .
+\end{equation}
+Indeed, the count of multiples of $d$ is $H/d+O(1)$. At level
+$X^{1/4}$ the total remainder is $O(X^{1/4})$, the sieve parameter is
+$D/4$, and the sifting product is $\asymp1/\log z$ by Mertens' theorem.
+See, for example, \cite[\S1]{Gr} for the interval form.
+
+Take $a$ squarefree with $j$ prime factors in $(P,z]$, where $P$ is a
+large fixed constant. We claim that
+\begin{equation}\label{eq:harmonic}
+ \sum_{\substack{a\le X^{1/8}\\ a\ {\rm as\ above}}}\frac1a
+   \gg \frac{\log X}{\sqrt Y}.
+\end{equation}
+Put $S=\sum_{P<p\le z}1/p=Y+O_{P,D}(1)$. Choose $j$ primes
+independently, giving $p$ probability $1/(pS)$. The probability of a
+repetition is at most $\binom j2 S^{-2}\sum_{p>P}p^{-2}<1/4$ for $P$
+large. The expected logarithm of the product is
+\[
+ \frac jS\sum_{P<p\le z}\frac{\log p}{p}\le 2\log z
+\]
+for $X$ large. Taking $D$ large ensures that the product exceeds
+$X^{1/8}$ with probability at most $1/4$. Thus the sum in
+\eqref{eq:harmonic} is at least $S^j/(2j!)$, which suffices by Stirling's
+formula.
+
+The products $v=ar$ counted in \eqref{eq:rough} are distinct because $a$
+is the complete part of $v$ supported on primes at most $z$. They are
+odd and $\Omega(r)\le D$, since $z^{D+1}>2X$. A repeated prime in $r$
+would give $p^2\mid v$ with $p>z$. For $z<p\le X^{1/3}$ there are
+$O(\sqrt X/z+X^{1/3})$ such $v$ by summing over $p$. For larger $p$,
+write $v=p^2h$ with $h\le2X^{1/3}$. For each $h$ there are at most
+$1+\sqrt X/(2h X^{1/3})$ choices for $p$, by the spacing of the squares.
+Both errors are $o(\sqrt X/\sqrt Y)$. This proves \eqref{eq:coarse}.
+\end{proof}
+
+
+\begin{lem}\label{lem:mult}
+For every $k\ge0$ there is a finite nonempty set $\B_k\subset\N$
+such that for every fixed real $q$,
+\begin{equation}\label{eq:family}
+ \sum_{B\in\B_k}\frac1{\sqrt X}\sum_{v\in J_X}d_k(Bv)^q
+     \gg_{k,q} L_{k,q}(X).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Take $\B_0=\B_1=\{1\}$. The case $k=0$ is immediate.
+For $k=1$, put $Q=2^q$ and use \eqref{eq:rough}, increasing $D$
+in that estimate if necessary in terms of $q$. For squarefree
+$a\le X^{1/8}$ supported on $p\le z$ and the corresponding rough $r$,
+we have $d(ar)^q\gg_q Q^{\omega(a)}$ since $1\le d(r)\le 2^D$.
+The unrestricted sum of $Q^{\omega(a)}/a$ over these squarefree products
+is $\prod_{p\le z}(1+Q/p)\asymp_q(\log z)^Q$. Under the associated
+probability measure the expectation of $\log a$ is
+$\sum_{p\le z} Q\log p/(p+Q)\le 2Q\log z$. At least half of the
+weight lies below $X^{1/8}$ for $D$ large enough. Equation
+\eqref{eq:rough} now gives the required $(\log X)^{Q-1}$.
+
+For the induction use the original fixed $D$ in Lemma~\ref{lem:coarse}.
+For $F\in\B_{k-2}$ and $0\le i\le D$ put
+\begin{equation}\label{eq:choice}
+ w_F=3^{F-1},\qquad B_{F,i}=2^{\,2^i w_F-1}.
+\end{equation}
+These numbers $B_{F,i}$ are distinct. Let them form $\B_k$.
+Since $d(B_{F,i})=2^i w_F$ and $d(w_F)=F$, every odd squarefree $v$
+satisfies
+\[
+ d_2(B_{F,i}v)=F(\omega(v)+i+1).
+\]
+For $m\in J_Y$, apply Lemma~\ref{lem:coarse} with $j=m-D-1$.
+For each resulting $v$, the choice $i=m-1-\omega(v)$ is allowed
+and gives $d_2(B_{F,i}v)=Fm$. For fixed $F$, each pair $(i,v)$
+determines $m$, so no term is counted twice. It follows that
+\begin{equation}\label{eq:lowerstep}
+ \sum_{i=0}^D\frac1{\sqrt X}\sum_{v\in J_X} d_k(B_{F,i}v)^q
+ \gg \frac1{\sqrt Y}\sum_{m\in J_Y} d_{k-2}(Fm)^q .
+\end{equation}
+Sum over $F$ and use \eqref{eq:family} at scale $Y$.
+\end{proof}
+
+To pass to a single global sum, let $M=\max\B_k$ and $U=x/(2M)$.
+Pack disjoint intervals $J_V$ into $(U,2U]$ starting at $V=U$ and
+advancing by $\sqrt V$ each time. Their total length is at least
+$U-\sqrt{2U}$. All the values $BV'$ with $B\in\B_k$ and $V'\in J_V$
+are at most $x$, and each occurs at most $|\B_k|$ times.
+Since $L_{k,q}(V)\asymp_{k,q}L_{k,q}(x)$ for these $V$, this proves the
+lower bound in Theorem~\ref{thm:main}. The multipliers can be large,
+but their number and size are independent of $x$.
+
+\sect{A local upper estimate}\label{sec:upper}
+
+We give the details of the upper estimate, a variant of the
+short-interval argument in \cite[\S3]{C}. It is useful here to retain
+decay away from the centre. Put $Y=\log_2 X$ as before.
+
+\begin{lem}\label{lem:upper}
+For any interval $J\subset(0,4X]$ of length $h\ge X^{1/3}$ and any
+integer $j\ge0$,
+\begin{equation}\label{eq:upper}
+ \frac1h\#\{u\in J:u>X^{1/8},\ u\ \text{squarefree},\ \omega(u)=j\}
+ \ll \frac1{\sqrt Y}\exp\left(-c\,\frac{|j-Y|}{\sqrt Y}\right)
+\end{equation}
+with an absolute constant $c>0$.
+\end{lem}
+
+\begin{proof}
+Take the longest initial segment of the increasing prime factors of $u$
+whose product $a$ is at most $X^{1/8}$. Let $p$ be the next prime.
+Set $r=1$ if $p>\sqrt X$. Otherwise choose a power of two $r\ge2$
+such that $X^{1/(2r)}<p\le X^{1/r}$. Thus $u/a$ has at most $4r$
+prime factors and $j-4r\le\omega(a)\le j$. If $r\ge16$ then
+$a>X^{1/16}$ since $ap>X^{1/8}$.
+
+For fixed $a,r$ we apply the upper bound sieve to the quotient $u/a$ in
+$J/a$, with $z=\min(X^{1/32},X^{1/(4r)})$. Since $h/a\ge X^{5/24}$,
+the bound $O((h/a)/\log(2z)+z^4)$ is $O(rh/(a\log X))$.
+For fixed $\ell=\omega(a)$ the sum of $1/a$ over
+admissible $a$ is at most
+\[
+ C e^{-r/16}\frac{(Y+C_0)^\ell}{\ell!}.
+\]
+For $r<16$ this follows by expanding the $\ell$-th power of
+$\sum_{p\le4X}1/p$. Otherwise multiply each term by
+$(a/X^{1/16})^{r/\log X}\ge1$ and use
+\[
+ \sum_{p\le X^{1/r}}\frac{p^{r/\log X}}p
+ \le\sum_{p\le X^{1/r}}\frac1p+
+       \frac{2r}{\log X}\sum_{p\le X^{1/r}}\frac{\log p}p
+ \le Y+C_0.
+\]
+Here $C_0$ is absolute and the factorial comes from squarefreeness.
+
+Put $\lambda=Y+C_0$ and $P_\ell=e^{-\lambda}\lambda^\ell/\ell!$
+for $\ell\ge0$, with $P_\ell=0$ otherwise. Our bound is
+$\ll\sum_{r=1,2,4,\ldots}r e^{-r/16}\sum_{i=0}^{4r}P_{j-i}$.
+For $a_0=\pm1/\sqrt Y$, the masses $e^{a_0(\ell-Y)}P_\ell$
+are a bounded multiple of Poisson masses of mean $\lambda e^{a_0}$.
+Indeed, the normalizing factor is
+$\exp(\lambda(e^{a_0}-1)-a_0Y)=O(1)$.
+Their maximum is $O(1/\sqrt Y)$ by Stirling's formula. Choosing the
+sign according to $\ell-Y$ proves \eqref{eq:upper}, since the cost
+$e^{4r/\sqrt Y}$ is absorbed by $e^{-r/16}$ for $Y$ sufficiently large.
+\end{proof}
+
+Call an interval $I$ admissible at scale $X$ if it is $(0,X]$ or
+is contained in $[X/3,3X]$ and has length at least $\sqrt X$.
+Throughout, $|I|$ denotes real length.
+
+\begin{prop}\label{prop:upper}
+For every $k\ge1$, fixed $q\in\R$, $B\in\N$ and admissible $I$,
+\begin{equation}\label{eq:uniform}
+ \frac1{|I|}\sum_{v\in I}d_k(Bv)^q\ll_{k,q} B L_{k,q}(X).
+\end{equation}
+For $k\ge2$ and fixed $B$, the part of this sum with $s>S$,
+divided by $|I|L_{k,q}(X)$, has limsup $O_{k,q,B}(S^{-1/4})$.
+\end{prop}
+
+\begin{proof}
+For $k=1$ use Shiu's theorem \cite{Sh} on $d(v)^q$.
+It is multiplicative, has prime value $2^q$, and satisfies
+$d(p^a)^q\le\max(1,2^q)^a$ and $d(v)^q\ll_{q,\varepsilon} v^\varepsilon$.
+Also $d(v)\le d(Bv)\le d(B)d(v)$ and $d(B)^{\max(q,0)}\ll_q B$.
+This gives \eqref{eq:uniform}.
+
+Take $k\ge2$. We may use the crude bound
+$d_k(Bv)^q\ll_{q,\varepsilon}(BX)^\varepsilon$ for every $\varepsilon>0$,
+since $1\le d_k(n)\le d(n)$. If $B>X^{1/32}$ this is
+$\ll B^{1/2}$ for small enough $\varepsilon$, which suffices.
+Suppose $B\le X^{1/32}$. When $s>X^{1/32}$ there is some
+$a>X^{1/96}$ with $a^2\mid v$, since $\lfloor e/2\rfloor\ge e/3$
+for $e\ge2$. Splitting at $a=X^{1/3}$ as in Lemma~\ref{lem:coarse}
+bounds the proportion by $O(X^{-1/96})$. When $s\le X^{1/32}$ but
+$u\le X^{1/8}$, we have $v\le X^{3/16}$. These two cases give a
+power saving by the crude bound.
+
+For the remaining $s,t$, the interval $I/(st)$ has length at least
+$X^{7/16}$. By Lemma~\ref{lem:upper} the contribution of
+$\omega(u)=j$ to the average on the left of \eqref{eq:uniform} is
+\begin{equation}\label{eq:weighted}
+ \ll\frac{e^{-c|j-Y|/\sqrt Y}}{st\sqrt Y}\,
+          d_{k-2}\big(F(j+b+1)\big)^q .
+\end{equation}
+Here and below the sums over $s,t$ have the restrictions stated just
+before \eqref{eq:identity}.
+For every fixed $A>0$ and $\delta>0$ the elementary divisor bound gives
+\begin{equation}\label{eq:cost}
+ (1+b+F)^A\ll_{A,\delta}(Bst)^\delta .
+\end{equation}
+We use $\delta=1/8$. In particular,
+\begin{equation}\label{eq:sumcost}
+ \sum_{s,t}\frac{(1+b+F)^A}{st}
+ \ll_A B^{1/8}\sum_{s\in\sqf}s^{-7/8}
+                 \sum_{t\mid B}t^{-7/8}\ll_A B^{1/4}.
+\end{equation}
+Restricting to $s>S$ gains a factor $S^{-1/4}$, since every
+$s\in\sqf$ has the form $a^2h^3$ and
+$\sum_{s\in\sqf}s^{-5/8}<\infty$.
+
+For $b>Y/8$ or $|j-Y|>Y/2$ use
+$d_{k-2}(F(j+b+1))^q\le (F(j+b+1))^{|q|}$.
+The latter range has an exponentially small tail in $\sqrt Y$ even
+after multiplication by a fixed power of $1+j$. For the former use
+$\one_{b>Y/8}\le(8b/Y)^N$ with $N$ arbitrarily large and apply
+\eqref{eq:sumcost} with a larger $A$. Together the two contributions
+are $O_{k,q}(B^{1/4}Y^{-|q|-2})$.
+
+On the central range split the $j$ into intervals of length
+$\lceil\sqrt Y\rceil$, extending the final interval if necessary.
+After translation by $b+1$ each interval is contained in $[Y/3,3Y]$.
+For $k=2$ the last factor of \eqref{eq:weighted} is
+$\ll_q (1+F)^{|q|}Y^q$ there. For $k>2$ its average over each block
+is $\ll_{k,q}F L_{k-2,q}(Y)$ by induction. The sum of the maxima
+of the exponential weights over the blocks is bounded. Now apply
+\eqref{eq:sumcost} and $L_{k-2,q}(Y)=L_{k,q}(X)$.
+The same bounds with $s>S$ give the stated tail estimate.
+\end{proof}
+
+Together with Section~\ref{sec:lower}, this proves
+Theorem~\ref{thm:main}. We record one further consequence for later use.
+For fixed $B,s,t$ and $q=1$, the terms with $|j-Y|>A\sqrt Y$ in
+\eqref{eq:weighted}, summed and divided by $\log_k X$, are
+$O_{k,B,s,t}(e^{-c' A})+o(1)$ for $A\ge1$ fixed. The same block
+argument works with a Gaussian in place of the exponential weight.
+
+
+\sect{A local limit in the mean}\label{sec:ll}
+
+For a fixed integer $a\ge1$, let
+\[
+ \rho_a=\frac1{\zeta(2)}\prod_{p\mid a}\frac{p}{p+1},\qquad
+ P_I(j;a)=\frac1{|I|}
+  \#\{n\in I:\mu^2(n)=1,\ (n,a)=1,\ \omega(n)=j\}.
+\]
+Here $\mu$ is the M\"obius function. The Gaussian density is $\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$. For $x$ large and $y=\log_2 x$,
+write
+\[
+ \Delta_a(I,x)=\sup_{j\in\mathbb Z}
+ \left|\sqrt y\,P_I(j;a)-\rho_a\phi\left(\frac{j-y}{\sqrt y}\right)\right|.
+\]
+We say $E(x)$ tends to zero in dyadic mean if
+$T^{-1}\int_T^{2T}|E(x)|\,dx\to0$.
+This section uses the short-interval theorem of Matom\"aki,
+Radziwi\l\l\ and Tao \cite[Theorem~A.1]{MRT}. Compare Goudout
+\cite[Theorem~2]{Go} for the unrestricted local law.
+
+\begin{lem}\label{lem:ll}
+For fixed reals $\alpha<\beta$ put
+$I_x(\alpha,\beta)=(x+\alpha\sqrt x,x+\beta\sqrt x]$. Then
+\begin{align}
+ \Delta_a(I_x(\alpha,\beta),x)&\longrightarrow0
+       &&\text{in dyadic mean},\label{eq:llshort}\\
+ \Delta_a((0,x],x)&\longrightarrow0
+       &&\text{as } x\to\infty.\label{eq:lllong}
+\end{align}
+\end{lem}
+
+\begin{proof}
+First take $x\in[T,2T]$ and $I=(x,x+h]$ with $h$ fixed throughout
+the integration and $h\asymp\sqrt T$. In this proof use $Y=\log_2 T$.
+All estimates are uniform for $h/\sqrt T$ in a compact subinterval of
+$(0,\infty)$. Put
+\[
+ f_\theta(n)=\mu^2(n)\one_{(n,a)=1}e^{i\theta\omega(n)},\qquad
+ S_I(\theta)=h^{-1}\sum_{n\in I}f_\theta(n).
+\]
+For bounded real $\xi$ we have, uniformly in $x$,
+\begin{equation}\label{eq:small}
+ e^{-i\xi\sqrt Y}S_I(\xi/\sqrt Y)
+       =\rho_a e^{-\xi^2/2}+o(1).
+\end{equation}
+We include a proof to separate this pointwise statement from the
+averaged estimate below. Impose first the squarefree condition only
+up to a fixed bound $P$ exceeding all prime factors of $a$.
+Together with coprimality this selects residue classes modulo a fixed
+integer. On each class the normalized count of prime factors converges
+to the standard Gaussian by the method of moments. Indeed, for the
+$r$-th moment truncate the count to $P<p\le T^{1/(4r)}$.
+The proportion divisible by any product $d$ of at most $r$ distinct
+such primes is $1/d+O_P(1/h)$ within the class. Expanding the centred
+moment and comparing with independent Bernoulli variables of means
+$1/p$ gives a total discrepancy $O_{P,r}(T^{1/4}/h)$ before
+normalization. The mean and variance of the model are $Y+O_{P,r}(1)$.
+All its cumulants of fixed order at least three are $O_r(Y)$,
+so the standardized moments tend to the Gaussian moments.
+The omitted primes change the count by $O_{P,r}(1)$, and hence do not
+change the limiting moments. For this last assertion one may truncate
+at $T^{1/(8r)}$ and use the same comparison up to moment $2r$.
+The Gaussian is determined by its moments. Uniformity on compact
+$\xi$-sets follows from the bounded normalized second moment.
+The discarded square divisors $p^2$ with $p>P$ affect a proportion
+$O(1/P)+o(1)$ by the split at $T^{1/3}$ used above. Letting
+$P\to\infty$ gives \eqref{eq:small} with the stated Euler product.
+
+We next control the rest of the circle. Write $z=e^{i\theta}$,
+$|\theta|\le\pi$, and
+\[
+ M=\min_{|\tau|\le T}\sum_{p\le T}
+       \frac{1-\Re(f_\theta(p)p^{-i\tau})}{p}.
+\]
+We claim that $M\ge cY\theta^2-O_a(1)$. Omitting the primes of $a$
+costs $O_a(1)$. For $|\tau|\le1$, putting $\sigma=1+1/\log T$ gives
+\[
+ \sum_{p\le T}p^{-1-i\tau}
+ =\log\zeta(\sigma+i\tau)+O(1)
+ =\log\frac1{|1/\log T+i\tau|}+O(1).
+\]
+The first comparison follows from the Euler product and the prime
+counting upper bound. In the second, the argument of the pole factor
+is bounded and $(s-1)\zeta(s)$ has a bounded logarithm on the relevant
+compact set. The real main term lies in $[-O(1),Y]$.
+Thus the distance squared is at least
+$(1-\max(0,\cos\theta))Y-O_a(1)$.
+
+For $1\le|\tau|\le T$ choose $1\le l\le100$ with
+$|z^l-1|\le 2\pi/100$ by Dirichlet approximation.
+Write $\|u\|^2=\sum_{p\le T}|u_p|^2/(2p)$ and
+$D=\|(z-p^{i\tau})_p\|$. The classical Vinogradov--Korobov bound
+$|\zeta(\sigma+it)|\ll(\log(3+|t|))^{2/3}$ for $\sigma\ge1$,
+$|t|\ge1$, gives
+\[
+ \tfrac13Y-O(1)
+ \le \|(1-p^{il\tau})_p\|^2,\qquad
+ \|(1-p^{il\tau})_p\|\le \frac{2\pi}{100}\sqrt{(Y+O(1))/2}+lD .
+\]
+The first inequality uses the same Euler product comparison at $l\tau$.
+Thus $D^2\gg Y$, as required.
+
+Now \cite[Theorem~A.1]{MRT}, Cauchy--Schwarz and the last bound give
+\begin{equation}\label{eq:high}
+ \frac1T\int_T^{2T}|S_{(x,x+h]}(\theta)|\,dx
+ \ll_a (1+M)^{1/2}e^{-M/2}+(\log T)^{-1/100}
+ \ll_a e^{-c'Y\theta^2}+(\log T)^{-1/100}.
+\end{equation}
+The function $f_\theta$ is multiplicative and bounded in modulus by
+one, as required there. Fourier inversion with $\xi=\theta\sqrt Y$
+and \eqref{eq:small} handles $|\xi|\le A$ for fixed $A$.
+By \eqref{eq:high} the mean of the remaining absolute integral is
+$O_a(\int_A^\infty e^{-c'\xi^2}\,d\xi)+o(1)$, independently of $j$.
+Taking the supremum inside the $x$-average is valid because the
+integral of the absolute value bounds every Fourier coefficient at once.
+Letting $A\to\infty$ proves the assertion for fixed $h$.
+
+For $I_x(\alpha,\beta)$ the change of variable
+$x\mapsto x+\alpha\sqrt x$ has derivative $1+o(1)$.
+For a given $\eta>0$, bracket $(\beta-\alpha)\sqrt x$ between
+successive values of a finite geometric grid of ratio $1+\eta$
+on the scale $\sqrt T$. The counts are monotone in the length,
+so after normalization the additional error in the mean is $O(\eta)$.
+The endpoint range is covered by a bounded number of dyadic intervals.
+Changing $Y$ by $O(1)$ in the Gaussian normalization costs $o(1)$
+uniformly in $j$ by boundedness of $\phi$, $\phi'$ and $t\phi'(t)$.
+This proves \eqref{eq:llshort}.
+
+Finally integrate the fixed-length result with $h=\sqrt T$ over
+$[T,2T]$. Averaging a moving interval recovers the count on $(T,2T]$
+up to $O(h)$ endpoint terms, uniformly in $j$. Sum over dyadic pieces
+of $(0,x]$ down to size $\sqrt x$, discarding $O(\sqrt x)$ integers.
+On the retained pieces the values of $\log_2 T$ differ from $\log_2 x$
+by $O(1)$ and the errors tend to zero uniformly. This proves
+\eqref{eq:lllong}.
+\end{proof}
+
+
+\sect{The constants and the passage between scales}\label{sec:const}
+
+For a function $H$ on the positive integers of growth $O(B)$, define
+\begin{equation}\label{eq:kernel}
+ (\T H)(B)=
+ \sum_{\substack{s\in\sqf,\ t\mid\rad(B)\\(s,t)=1}}
+ \frac{\rho_{Bst}}{st}\,H(F),\qquad
+ F=d\big(d(Bst)/2^{\nu_2(d(Bst))}\big).
+\end{equation}
+Here $\nu_2$ is the exponent of $2$. The series converges absolutely
+by \eqref{eq:sumcost} and yields a function of growth $O(B)$.
+The weights sum to one. Indeed, for fixed $s,t$, the parametrization in
+\eqref{eq:identity} gives density $\rho_{Bst}/(st)$ by counting squarefree
+integers coprime to $Bst$. The tail over $s>S$ has upper density at most
+$\sum_{s>S,\,s\in\sqf}1/s$.
+
+Define
+\begin{equation}\label{eq:constants}
+ C_0(B)=B,\qquad C_1(B)=\prod_{p^e\Vert B}(e+1-e/p),\qquad
+ C_j=\T C_{j-2}\quad(j\ge2),\qquad c_j=C_j(1).
+\end{equation}
+All these numbers are positive and finite.
+For example, $C_2(1)>1$ since $F\ge1$ throughout and $s=4,t=1$
+gives $F=2$ with positive weight.
+
+For $j\ge0$ put
+\[
+ \G_j(B,X)=\frac1{\sqrt X\log_j X}
+ \sum_{X/2<n\le 3X/2}
+ \phi\left(\frac{n-X}{\sqrt X}\right)d_j(Bn),
+\]
+and for $j\ge1$ put
+\[
+ \A_j(B,X)=\frac1{X\log_j X}\sum_{n\le X}d_j(Bn).
+\]
+For each fixed $j$ both functions are $O_j(B)$ by
+Proposition~\ref{prop:upper} and a partition into blocks of length
+$\sqrt X$. For $\G_0$ this follows directly from the definition.
+
+\begin{prop}\label{prop:transfer}
+Write $Y=\log_2 X$. For each fixed $B$ and $j\ge2$,
+\begin{align}
+ \A_j(B,X)&=(\T\G_{j-2}(\cdot,Y))(B)+o(1),
+       &&X\to\infty,\label{eq:longstep}\\
+ \G_j(B,X)&=(\T\G_{j-2}(\cdot,Y))(B)+E_{j,B}(X),
+       &&E_{j,B}\to0\ \text{in dyadic mean}.\label{eq:shortstep}
+\end{align}
+Moreover, $\G_j(B,X)\to C_j(B)$ pointwise for $j=0,1,2$.
+\end{prop}
+
+\begin{proof}
+We first consider interval averages
+\[
+ \frac1{|I|\log_j X}\sum_{v\in I}d_j(Bv)
+\]
+with $I=(0,X]$ or $I=I_X(\alpha,\beta)$ for fixed $\alpha<\beta$.
+For intervals shorter than $\sqrt X$ we can enlarge them to length
+$\sqrt X$ in upper bounds, at a cost depending on $\beta-\alpha$.
+By Proposition~\ref{prop:upper} and \eqref{eq:sumcost} we may truncate
+both sides to $s\le S$ with a normalized error $O_{j,B,\alpha,\beta}
+(S^{-1/4})+o(1)$. Fix a remaining pair $s,t$. Its contribution is
+\begin{equation}\label{eq:pair}
+ \frac1{st\log_{j-2}Y}
+ \sum_{\ell\ge0}P_{I/(st)}(\ell;Bst)\,d_{j-2}(F(\ell+b+1)).
+\end{equation}
+The part with $u\le X^{1/8}$ is negligible by the crude divisor bound.
+The tail estimate after Proposition~\ref{prop:upper} then restricts
+$\ell$ to $|\ell-Y|\le A\sqrt Y$ at a cost tending to zero as $A\to\infty$.
+
+On this range Lemma~\ref{lem:ll} replaces the probability in
+\eqref{eq:pair} by
+\[
+ \frac{\rho_{Bst}}{\sqrt Y}\,
+ \phi\left(\frac{\ell+b+1-Y}{\sqrt Y}\right).
+\]
+The error in each probability is bounded by a common
+$\varepsilon(X)/\sqrt Y$ with $\varepsilon\to0$ pointwise for the long
+interval and in dyadic mean for the short one. Indeed, in the short
+case the new centre is $X/(st)$, with endpoints of the same form and
+parameters $\alpha/\sqrt{st},\beta/\sqrt{st}$. The change in $\log_2 X$
+and the fixed shift $b+1$ affect the scaled density by $o(1)$.
+The total error in \eqref{eq:pair} is $O_{j,B,s,t,A}(\varepsilon(X))$,
+because on these $O_A(1)$ blocks of length $\lceil\sqrt Y\rceil$
+the sum of $d_{j-2}(Fn)$ is
+$O_{j,F,A}(\sqrt Y\log_{j-2}Y)$ by Proposition~\ref{prop:upper},
+or directly when $j=2$.
+
+After the change $n=\ell+b+1$ the Gaussian tail can be restored
+up to the endpoints $Y/2,3Y/2$ by the same block estimate.
+Let $X\to\infty$ first, then $A$ and $S$ tend to infinity.
+This proves \eqref{eq:longstep} and its short-interval counterpart
+with the normalized interval average on the left.
+
+To replace that short average by $\G_j(B,X)$, first restrict
+$|(n-X)/\sqrt X|\le A$. Approximate $\phi$ uniformly there by step
+functions. The error is bounded by the uniform approximation error
+times $O_{j,B,A}(1)$, using Proposition~\ref{prop:upper}. Each step
+gives its length times its height times a normalized interval average.
+Their coefficients sum to the integral of the step function. Since
+the discarded tails are uniformly small as $A\to\infty$ and
+$\int_\R\phi=1$, this proves \eqref{eq:shortstep}.
+
+It remains to verify the pointwise terminal values. For $j=0$ this
+is a Riemann sum. For $j=1$ one has the identity
+\[
+ d(Bv)=d(B)\sum_{\substack{l\mid\rad(B)\\l\mid v}}
+ \mu(l)\left(\prod_{p\mid l}\frac{\nu_p(B)}{\nu_p(B)+1}\right)d(v/l),
+\]
+as seen on prime powers. The elementary divisor estimate
+$\sum_{n\le z}d(n)=z\log z+(2\gamma-1)z+O(\sqrt z)$
+on the two endpoints of $I_X(\alpha,\beta)/l$ gives the interval
+mean $C_1(B)\log X+O_{B,\alpha,\beta}(1)$ for $d(Bv)$.
+Step approximation gives the same leading term for the Gaussian mean.
+
+For $j=2$ one needs only the concentration of $\omega(u)/Y$ at $1$.
+For fixed $s,t$, \eqref{eq:small} gives the squarefree coprime
+density $\rho_{Bst}+o(1)$ on each short interval and a Gaussian limit
+after centring and scaling. The tail bound from Section~\ref{sec:upper}
+allows multiplication by $(\omega(u)+b+1)/Y$. Thus \eqref{eq:pair}
+tends pointwise to $\rho_{Bst}F/(st)$. Truncate $s$ and approximate
+the Gaussian as above. This proves the assertion for $j=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+For $k=3,4$, \eqref{eq:longstep} and the terminal values already give
+the familiar pointwise limits. For $k\ge5$ let $m$ be as in the theorem.
+Apply \eqref{eq:longstep} at $X=\exp_m u$. Then use
+\eqref{eq:shortstep} at $X=\exp_{m-2}u,\exp_{m-4}u,\ldots,u$,
+where $\exp_0 u=u$. The last step leaves $\G_1$ or $\G_2$ evaluated
+at $\log_2 u$.
+
+Here is why each error tends to zero after averaging over $T<u<2T$.
+If $E$ tends to zero in dyadic mean and $l\ge1$, the substitution
+$x=\exp_l u$ introduces the weight
+\[
+ w_l(x)=(\log_l x)'=\frac1{x\log x\cdots\log_{l-1}x}.
+\]
+On every dyadic interval $[V,2V]$ with $V$ sufficiently large its
+maximum is at most a constant depending on $l$ times its minimum.
+Consequently $\int_V^{2V}|E|w_l=o(\int_V^{2V}w_l)$ uniformly as
+the least such $V$ tends to infinity. Cover the integration range by
+successive dyadic intervals, completing the final one if needed.
+This adds at most $O_l(1)$ to the integral of the weight.
+It follows that $E(\exp_l u)$ tends to zero in dyadic mean in $u$.
+
+The number of steps is fixed. At each step one can truncate the
+kernel to finitely many pairs $s,t$, uniformly in its argument, since
+all the functions are bounded by a constant times the input multiplier
+and \eqref{eq:sumcost} applies. Equivalently, one can use dominated
+convergence for the summable weights of the finite-depth expansion.
+The remaining constant is $C_k(1)$ by \eqref{eq:constants}.
+\end{proof}
+
+
+\sect{Reciprocals and geometric means}\label{sec:campbell}
+
+Setting $q=-1$ in Theorem~\ref{thm:main} gives, for every fixed $k$,
+\begin{equation}\label{eq:negative}
+ \frac1x\sum_{n\le x}\frac1{d_k(n)}
+ \asymp_k
+ \begin{cases}
+   1/\sqrt{\log_k x}& k\ \text{odd},\\
+   1/\log_k x       & k\ \text{even}.
+ \end{cases}
+\end{equation}
+Campbell \cite[Theorem~2]{Ca26} proved an asymptotic formula at $k=2$.
+His proposed extension \cite[(50)]{Ca26} predicts a finite positive
+limit after multiplying the left side by $\log_k x$ for every $k\ge2$.
+For each odd $k\ge3$ the resulting quantity tends to infinity.
+In particular $k=3$ disproves the extension.
+
+There is a short way to see the obstruction at $k=3$.
+For squarefree $n$ one has $d_3(n)=d(\omega(n)+1)$. Put $Y=\log_2 x$.
+By \eqref{eq:lllong} every integer $m\in J_Y$ occurs as
+$\omega(n)+1$ for $\gg x/\sqrt Y$ squarefree $n\le x$.
+The $k=1$, $q=-1$ case of Lemma~\ref{lem:mult} now gives
+\[
+ \frac1x\sum_{n\le x}\frac1{d_3(n)}
+ \gg \frac1{\sqrt Y}\sum_{m\in J_Y}\frac1{d(m)}
+ \gg \frac1{\sqrt{\log Y}} .
+\]
+Thus this counterexample needs just the global Sathe--Selberg estimate
+for squarefree integers and the elementary lower sieve. The finite choice of
+multipliers in \eqref{eq:choice} is what carries the bound to higher odd
+iterates.
+
+\begin{thm}\label{thm:even}
+For $r=1,2$ and fixed $B\in\N$, the distribution of
+$d_{2r}(Bn)/\log_{2r}x$ for $n$ uniform on $1\le n\le x$
+converges to the distribution obtained by applying the transition
+\eqref{eq:kernel} $r$ times starting at $B$. In particular, with
+$H_q(v)=v^q$ and $H_*(v)=\log v$, for every real $q$,
+\begin{align}
+ \frac1x\sum_{n\le x}d_{2r}(Bn)^q
+   &=\big((\T^r H_q)(B)+o(1)\big)(\log_{2r}x)^q,\label{eq:evenq}\\
+ \frac1x\sum_{n\le x}\log d_{2r}(Bn)
+   &=\log_{2r+1} x+(\T^r H_*)(B)+o(1).\label{eq:evenlog}
+\end{align}
+\end{thm}
+
+\begin{proof}
+K\'atai and Subbarao \cite[pp.~127--128]{KS} discuss earlier
+distribution results for $d_2$. We give the proof needed here with a
+multiplier and a short interval.
+The weights in \eqref{eq:kernel} define a probability law on $F$.
+Test first against a bounded continuous function $H$ on $(0,\infty)$.
+For fixed $B,s,t$, the ratio $(\omega(u)+b+1)/\log_2 x$ tends to one
+in probability both in $(0,x]$ and in $I_x(\alpha,\beta)$, with $v=stu$
+and the squarefree coprimality conditions imposed. This follows from
+\eqref{eq:lllong} and \eqref{eq:small}, respectively. The weight of each
+pair tends to $\rho_{Bst}/(st)$, while the total weight of $s>S$ is
+$O_{B,\alpha,\beta}(S^{-1/3})+o(1)$ by the square-divisor split in
+Proposition~\ref{prop:upper}. Thus $d_2(Bv)/\log_2 x$ has limiting
+expectation $(\T H)(B)$ when tested against $H$ on either type of
+interval. It has the same limiting law under the Gaussian weights by
+step approximation.
+
+For $d_4$ in $(0,x]$ apply \eqref{eq:lllong} once to the first pair
+of iterations as in \eqref{eq:pair}. For fixed $B,s,t$, the remaining test
+is $H(d_2(Fm)/\log_2 Y)$ on a Gaussian window about $Y=\log_2 x$.
+Boundedness of $H$ justifies the central replacement and the tail
+truncation. The previous paragraph gives limit $(\T H)(F)$. Summing
+over the first pair gives $(\T^2 H)(B)$.
+
+Finally the normalized variables $Z=d_{2r}(Bn)/\log_{2r}x$ have
+uniformly bounded moments of every fixed positive and negative order by
+Proposition~\ref{prop:upper}. In particular $Z^q$ and $\log Z$ are
+uniformly integrable, using for instance the moments of orders
+$\pm(2|q|+2)$. Truncating the tests now proves both formulas.
+The series converge also for $H_q$ of polynomial growth by
+\eqref{eq:sumcost}.
+\end{proof}
+
+Taking $r=2$, $B=1$ and $q=-1$ proves the $k=4$ case of
+\cite[(50)]{Ca26} with constant $(\T^2 H_{-1})(1)>0$.
+Taking $r=1$, $B=1$ in \eqref{eq:evenlog} gives
+\begin{equation}\label{eq:product}
+ \left(\prod_{n\le N} d(d(n))\right)^{1/N}
+ \sim e^{\kappa}\log_2 N,\qquad
+ \kappa=\sum_{s\in\sqf}\frac{\rho_s}{s}
+     \log d\big(d(s)/2^{\nu_2(d(s))}\big),
+ \quad N\in\N .
+\end{equation}
+In particular the limit conjectured after (20) on page 13 of
+Campbell's 2023 preprint \cite{Ca23} is
+\[
+ \lim_{x\to\infty}\frac{\sum_{n\le x}\log d(d(n))}
+                          {x\log_3 x}=1 .
+\]
+The proposed value there is $\log 2$, with $\log$ denoting the natural logarithm. The leading coefficient $1$
+also follows directly from the arithmetic and harmonic mean bounds,
+using the later reciprocal theorem of \cite{Ca26} and the classical
+second-iterate mean. Formula \eqref{eq:product} identifies the next term.
+
+For comparison, for any fixed $k$, convexity of
+$q\mapsto\log(\lfloor x\rfloor^{-1}\sum_{n\le x}d_k(n)^q)$ and
+Theorem~\ref{thm:main} give
+\[
+ \lim_{x\to\infty}
+ \frac{\sum_{n\le x}\log d_k(n)}{x\log_{k+1}x}
+ =\begin{cases}\log 2 & k\ \text{odd},\\ 1 & k\ \text{even}.\end{cases}
+\]
+Indeed, after division by $\log_{k+1}x$ these convex functions converge
+to $2^q-1$ or $q$. Squeeze the derivative at zero between the two secant
+slopes at $\pm h$ and then let $h\downarrow0$.
+
+
+\paragraph{Numerical bounds.}
+Write $D_{2r}=(\T^rH_{-1})(1)$ for $r=1,2$.
+The accompanying program \texttt{verify.py} uses integer and rational
+arithmetic to give outward bounds for the three constants.
+\begin{equation}\label{eq:enclosure}
+\begin{aligned}
+ 0.8366755 &\le D_2    \le 0.8367582,\\
+ 0.8094112 &\le D_4    \le 0.8095765,\\
+ 0.2348021 &\le \kappa \le 0.2357133.
+\end{aligned}
+\end{equation}
+Here are the details needed to reproduce the bounds.
+Enumerate $s=a^2h^3\le S=10^8$ with $h$ squarefree. This representation
+is unique, by taking $h$ to be the product of the primes occurring to
+odd exponent. The list has $21\,044$ entries. For each $B$ sum over
+the allowed $t$, rounding the individual masses in \eqref{eq:kernel}
+down to multiples of $10^{-18}$. To bound $\zeta(2)$ from above, sum
+$n^{-2}$ through $10^6$, rounding up to the same grid, and add $10^{-6}$.
+Every missing unit of probability contributes between zero and one
+to a reciprocal mean, both at the first step and at the second.
+
+For the logarithmic mean at $B=1$ we have $F\le 2\sqrt{2}\,s^{1/4}$
+by applying $d(n)\le 2\sqrt n$ twice. Hence $\log F<11$ for $s\le S^2$.
+Add eleven times the missing probability, and for $s>S^2$ use the
+further allowance
+\[
+ \sum_{\substack{s\in\sqf\\s>S^2}}\frac{\log s}{s}
+ \le \frac{6(2\log S+1)}S\le \frac{246}{S}.
+\]
+Indeed $\#(\sqf\cap[1,y])\le\sqrt y\sum h^{-3/2}\le3\sqrt y$,
+so the bound follows by partial summation. To evaluate $\log F$,
+separate a power of two and use
+$\log((1+z)/(1-z))=2\sum_{i\ge0}z^{2i+1}/(2i+1)$ with
+$0\le z\le1/3$. The tail after 24 terms is less than $10^{-18}$
+per logarithm. These computations concern the constants only.
+
+\sect{The remaining pointwise question}\label{sec:gap}
+
+For $k=5$ the first step expresses $R_5(x)$ in terms of
+$\G_3(F,\log_2 x)$. The next step requires information at a centre
+$X=\log_2 x$ on a window of length $\asymp\sqrt X$.
+A sufficient condition for \eqref{eq:bs} for every fixed $k$ is
+\begin{equation}\label{eq:suff}
+ \Delta_a(I_X(\alpha,\beta),X)=o(1)
+ \quad\text{for every fixed }a\ge1,\ \alpha<\beta .
+\end{equation}
+Indeed, \eqref{eq:shortstep} would then hold pointwise and the proof
+above would need no integration. This condition is stronger than
+the averaged estimate used here. For instance, \eqref{eq:suff} with
+$a=1$ implies
+\[
+ \sum_{X<n\le X+\sqrt X}\mu(n)=o(\sqrt X).
+\]
+To see this, sum the central local probabilities with alternating
+signs. The alternating Gaussian sum is $O(1/\sqrt{\log_2 X})$ by
+unimodality, and the tails can be made arbitrarily small by
+\eqref{eq:upper}. The theorem of Matom\"aki, Pandey, Pliego,
+Ter\"av\"ainen and Wang \cite{MP} gives cancellation for all intervals
+of length $X^{19/35+\varepsilon}$, which is longer than the window here.
+This comparison concerns the sufficient condition \eqref{eq:suff}.
+The conjecture itself only tests these probabilities against specific
+divisor weights, so a proof may require less cancellation.
+
+
+
+\paragraph{A weaker target for the fifth iterate.}
+Here is a reduction that uses only the required divisor weights.
+Fix $a,h,b\ge1$ and $\alpha<\beta$. Put $Y=\log_2 X$,
+$I=I_X(\alpha,\beta)$, and write $P(\ell)=P_I(\ell;a)$.
+The following averaged congruence estimate for all these fixed parameters
+would suffice for \eqref{eq:bs} at $k=5$.
+\begin{equation}\label{eq:weak}
+ \sum_{d\le\sqrt Y}
+ \left(\sum_{\substack{\ell\ge0\\hd\mid\ell+b}} P(\ell)
+               -\frac{\rho_a}{hd}\right)=o(\log Y).
+\end{equation}
+In fact, put $m=\ell+b$ and take $h\mid m$.
+On $Y/2\le\ell\le3Y/2$, the hyperbola identity for $d(m/h)$ gives
+twice the count of divisors up to $\sqrt{m/h}$, with error at most one.
+Replacing that cutoff by $\sqrt Y$ costs $O_{a,h,b,\alpha,\beta}(1)$
+in the weighted sum. Indeed, the changed divisors lie in
+$[c_h\sqrt Y,2\sqrt Y]$ for a fixed $c_h>0$. For each such divisor,
+in each block of $\lceil\sqrt Y\rceil$ consecutive indices, $hd\mid m$
+holds $O_h(1)$ times. Lemma~\ref{lem:upper} bounds their total weight
+over all blocks by $O(1/\sqrt Y)$ per divisor.
+The remote tails are negligible by \eqref{eq:upper}, even with a factor
+$m$. Thus \eqref{eq:weak} implies
+\[
+ \sum_{\ell:\,h\mid m}P(\ell)d(m/h)
+    =(\rho_a/h+o(1))\log Y .
+\]
+The prime-power identity for $d(Bv)$ in the proof of
+Proposition~\ref{prop:transfer} now gives the required short mean of
+$d(Fm)$ with coefficient $\rho_a C_1(F)$.
+Apply this to \eqref{eq:pair} with $j=3$, adjusting the fixed shift by
+one. We obtain $\G_3(B,X)\to C_3(B)$ for every fixed $B$ and hence
+$R_5(x)\to c_5$ by \eqref{eq:longstep}.
+
+A Gaussian weak limit alone cannot prove this reduction's conclusion.
+For example, on integers $\ell\in(Y/2,3Y/2]$ give mass proportional to
+\[
+ \phi((\ell-Y)/\sqrt Y)\big(1+\eta(-1)^\ell\big),
+ \qquad -1<\eta<1 .
+\]
+These model laws satisfy the same Gaussian weak limit and exponential
+upper bound for every $\eta$. Yet their expectation of
+$d(\ell+1)/\log Y$ tends to $1-\eta/2$. In fact the unmodulated
+Gaussian average has coefficient $1$, and its part with $m=\ell+1$
+even has coefficient $C_1(2)/2=3/4$, by the short divisor estimate
+above at the rescaled centre. The part with $m$ odd therefore has
+coefficient $1/4$. This model explains why a bounded shift suffices
+for the order of magnitude but leaves the leading constant undetermined.
+
+\begin{thebibliography}{10}\small
+\bibitem{BS}
+R.~Bellman and H.~N.~Shapiro,
+\href{https://doi.org/10.2307/1969281}{On a problem in additive number theory},
+\emph{Ann. of Math.} (2) \textbf{49} (1948), 333--340.
+
+\bibitem{Ca23}
+J.~M.~Campbell,
+\href{https://hal.science/hal-04276421v1}{Products of the iteration of the divisor function},
+HAL preprint hal-04276421v1, 9 November 2023, pp.~7, 13.
+
+\bibitem{Ca26}
+J.~M.~Campbell,
+\href{https://arxiv.org/pdf/2605.00695v2\#page=20}{On divisor sums due to Erd\H{o}s and Ramanujan},
+arXiv:2605.00695v2, 16 October 2026.
+
+\bibitem{C}
+L.~Cheng,
+\href{https://github.com/LetianCheng-Math/erdos-katai-divisor-iterations/tree/a618fecf7a8f8b498b55a13f3c118533cca25417}{Mean and maximal stopping times for the divisor function},
+research draft, 2026.
+
+\bibitem{EK}
+P.~Erd\H{o}s and I.~K\'atai,
+\href{https://www.renyi.hu/~p_erdos/1969-11.pdf}{On the sum $\sum d_4(n)$},
+\emph{Acta Sci. Math. (Szeged)} \textbf{30} (1969), 313--324.
+
+\bibitem{Go}
+\'E.~Goudout,
+\href{https://arxiv.org/abs/1603.05809}{Th\'eor\`eme d'Erd\H{o}s--Kac dans presque tous les petits intervalles},
+arXiv:1603.05809.
+
+\bibitem{Gr}
+A.~Granville,
+\href{https://dms.umontreal.ca/~andrew/PDF/SievingSiegel.pdf}{Sieving intervals and Siegel zeros},
+\emph{Acta Arith.} \textbf{205} (2022), 1--19.
+
+\bibitem{I}
+A.~Ivi\'c,
+\href{https://www.wi-academy.org/publishing/files/published/3zsx439318b46m.pdf}{The divisor function and divisor problem},
+\emph{J. Anal. Number Theory} \textbf{2} (2014), 17--23.
+
+\bibitem{K}
+I.~K\'atai,
+\href{https://publi.math.unideb.hu/paper/3100/download/10_5486_PMD_1969_16_1-4_02.pdf}{On the iteration of the divisor-function},
+\emph{Publ. Math. Debrecen} \textbf{16} (1969), 3--15.
+
+\bibitem{KS}
+I.~K\'atai and M.~V.~Subbarao,
+\href{https://mathematica-pannonica.ttk.pte.hu/articles/mp15-1/mp15-1-127-140.pdf}{On the local distribution of the iterated divisor function},
+\emph{Math. Pannon.} \textbf{15} (2004), 127--140.
+
+\bibitem{MP}
+K.~Matom\"aki, M.~Pandey, J.~Pliego, J.~Ter\"av\"ainen and M.~Wang,
+\href{https://arxiv.org/abs/2610.09567}{Higher order uniformity of the primes and cancellation of the M\"obius function in shorter intervals},
+arXiv:2610.09567.
+
+\bibitem{MRT}
+K.~Matom\"aki, M.~Radziwi\l\l\ and T.~Tao,
+\href{https://arxiv.org/abs/1503.05121}{An averaged form of Chowla's conjecture},
+\emph{Algebra Number Theory} \textbf{9} (2015), 2167--2196.
+
+\bibitem{Sh}
+P.~Shiu,
+\href{https://doi.org/10.1515/crll.1980.313.161}{A Brun--Titchmarsh theorem for multiplicative functions},
+\emph{J. Reine Angew. Math.} \textbf{313} (1980), 161--170.
+\end{thebibliography}
+\end{document}
